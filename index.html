@@ -6,66 +6,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>YOUNG AMRIES OF THE LORD</title>
 <style>
-:root {
-  --navy:#10233f;
-  --gold:#e5b84b;
-  --paper:#f4f6fa;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--paper);
-  color:#172235;
-}
-header {
-  background:linear-gradient(130deg,#10233f,#244c70);
-  color:white;
-  padding:28px 15px;
-  text-align:center;
-  border-bottom:5px solid var(--gold);
-}
-header h1 {font-size:clamp(22px,5vw,34px)}
-.wrap {max-width:1000px;margin:22px auto;padding:0 14px}
-.card {
-  background:white;
-  padding:18px;
-  margin:14px 0;
-  border-radius:14px;
-  box-shadow:0 4px 18px #14243a12;
-}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:14px;
-}
-input,textarea,select,button {
-  width:100%;
-  padding:12px;
-  margin:6px 0;
-  border:1px solid #cbd3df;
-  border-radius:8px;
-  font:inherit;
-}
-button {
-  background:#173b60;
-  color:white;
-  border:0;
-  font-weight:bold;
-  cursor:pointer;
-}
-.secondary {background:#e9eef5;color:#173b60}
-.danger {background:#a52c36}
-.hidden {display:none!important}
-.item {
-  padding:12px;
-  border:1px solid #e1e6ee;
-  border-radius:10px;
-  margin:9px 0;
-}
-.avatar {width:65px;height:65px;border-radius:50%;object-fit:cover}
-.muted {color:#657187;font-size:14px}
-footer {text-align:center;padding:25px;color:#68758a}
+:root{--navy:#10233f;--gold:#e5b84b;--paper:#f4f6fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--paper);color:#172235}
+header{background:linear-gradient(130deg,#10233f,#244c70);color:white;padding:28px 15px;text-align:center;border-bottom:5px solid var(--gold)}
+header h1{font-size:clamp(22px,5vw,34px)}
+.wrap{max-width:1000px;margin:22px auto;padding:0 14px}
+.card{background:white;padding:18px;margin:14px 0;border-radius:14px;box-shadow:0 4px 18px #14243a12}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+input,textarea,select,button{width:100%;padding:12px;margin:6px 0;border:1px solid #cbd3df;border-radius:8px;font:inherit}
+button{background:#173b60;color:white;border:0;font-weight:bold;cursor:pointer}
+.secondary{background:#e9eef5;color:#173b60}
+.danger{background:#a52c36}
+.hidden{display:none!important}
+.item{padding:12px;border:1px solid #e1e6ee;border-radius:10px;margin:9px 0}
+.avatar{width:65px;height:65px;border-radius:50%;object-fit:cover}
+.muted{color:#657187;font-size:14px}
+footer{text-align:center;padding:25px;color:#68758a}
 </style>
 </head>
 <body>
@@ -107,17 +64,21 @@ footer {text-align:center;padding:25px;color:#68758a}
 
 <section id="adminLogin" class="card hidden">
 <h2>Administrator Access</h2>
+<p>Use your device's supported face or fingerprint verification.</p>
+
 <div id="setupArea">
-<p>Create your administrator password.</p>
-<input id="newAdminPass" type="password" placeholder="New password">
-<input id="newAdminPass2" type="password" placeholder="Confirm password">
-<button onclick="setupAdmin()">Create Account</button>
+<p>Register the first administrator passkey.</p>
+<input id="firstAdminName" placeholder="Administrator name">
+<button onclick="registerAdminPasskey(true)">Register First Administrator</button>
 </div>
+
 <div id="adminSignArea" class="hidden">
-<input id="adminPass" type="password" placeholder="Administrator password">
-<button onclick="adminLogin()">Sign in</button>
+<input id="adminNameLogin" placeholder="Administrator name">
+<button onclick="adminPasskeyLogin()">Verify with Face / Fingerprint</button>
 </div>
+
 <button class="secondary" onclick="hidePanels()">Back</button>
+<p class="muted">Passkeys require HTTPS and a supported browser. Your device may request its screen-lock PIN instead of biometrics.</p>
 </section>
 
 <section id="memberPanel" class="hidden">
@@ -139,6 +100,11 @@ footer {text-align:center;padding:25px;color:#68758a}
 </div>
 
 <div class="card">
+<h2>My Quiz History</h2>
+<div id="memberQuizHistory"></div>
+</div>
+
+<div class="card">
 <h2>Published Results</h2>
 <div id="memberResults"></div>
 </div>
@@ -155,10 +121,19 @@ footer {text-align:center;padding:25px;color:#68758a}
 <section id="adminPanel" class="hidden">
 <div class="card">
 <h2>Administrator Dashboard</h2>
+<p id="adminSignedInAs" class="muted"></p>
 <button class="secondary" onclick="logout()">Sign out</button>
 </div>
 
 <div class="grid">
+
+<div class="card">
+<h2>Administrator Accounts <span id="adminCount"></span></h2>
+<div id="adminList"></div>
+<input id="newAdminName" placeholder="New administrator name">
+<button onclick="registerAdminPasskey(false)">Add Administrator with Face / Fingerprint</button>
+<p class="muted">Maximum: 7 administrators.</p>
+</div>
 
 <div class="card">
 <h2>Pending Registrations</h2>
@@ -189,18 +164,26 @@ footer {text-align:center;padding:25px;color:#68758a}
 <input id="opt1" placeholder="Option B">
 <input id="opt2" placeholder="Option C">
 <input id="opt3" placeholder="Option D">
+
 <select id="correct">
 <option value="0">Correct answer A</option>
 <option value="1">Correct answer B</option>
 <option value="2">Correct answer C</option>
 <option value="3">Correct answer D</option>
 </select>
+
 <label>Time in seconds</label>
 <input id="seconds" type="number" value="20" min="5" max="180">
+
 <button onclick="addQuestion()">Add Question</button>
 <div id="questionList"></div>
 <button onclick="setQuiz(true)">Publish / Open Quiz</button>
 <button class="danger" onclick="setQuiz(false)">Close Quiz</button>
+</div>
+
+<div class="card">
+<h2>Quiz Results from Members</h2>
+<div id="allQuizResults"></div>
 </div>
 
 <div class="card">
@@ -229,22 +212,30 @@ footer {text-align:center;padding:25px;color:#68758a}
 <footer>YOUNG AMRIES OF THE LORD</footer>
 
 <script>
-const KEY="yaotl_data_v1";
+const KEY="yaotl_data_v2";
 
 let db=JSON.parse(localStorage.getItem(KEY)||"null")||{
- admin:null,members:[],notice:"Welcome to Young Amries of the Lord!",
- activities:[],questions:[],quizOpen:false,results:[],messages:[]
+ admins:[],
+ members:[],
+ notice:"Welcome to Young Amries of the Lord!",
+ activities:[],
+ questions:[],
+ quizOpen:false,
+ results:[],
+ messages:[],
+ quizResults:[]
 };
+
+if(!Array.isArray(db.admins))db.admins=[];
+if(!Array.isArray(db.quizResults))db.quizResults=[];
 
 let session=null;
 let timer=null;
 
+const el=id=>document.getElementById(id);
+
 function save(){
  localStorage.setItem(KEY,JSON.stringify(db));
-}
-
-function el(id){
- return document.getElementById(id);
 }
 
 function esc(s){
@@ -263,8 +254,131 @@ function showAdminLogin(){
  el("adminPanel").classList.add("hidden");
  el("memberPanel").classList.add("hidden");
  el("adminLogin").classList.remove("hidden");
- el("setupArea").classList.toggle("hidden",!!db.admin);
- el("adminSignArea").classList.toggle("hidden",!db.admin);
+
+ el("setupArea").classList.toggle("hidden",db.admins.length>0);
+ el("adminSignArea").classList.toggle("hidden",db.admins.length===0);
+}
+
+function randomBytes(n=32){
+ const a=new Uint8Array(n);
+ crypto.getRandomValues(a);
+ return a;
+}
+
+function b64url(buf){
+ return btoa(String.fromCharCode(...new Uint8Array(buf)))
+ .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+
+function fromB64url(s){
+ s=s.replace(/-/g,"+").replace(/_/g,"/");
+ while(s.length%4)s+="=";
+ return Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+}
+
+function requirePasskeys(){
+ if(!window.PublicKeyCredential||!navigator.credentials)
+ throw new Error("This browser does not support passkeys. Try an updated browser.");
+ if(!window.isSecureContext)
+ throw new Error("Passkeys require a secure HTTPS website.");
+}
+
+async function registerAdminPasskey(first){
+ try{
+ requirePasskeys();
+
+ if(db.admins.length>=7)
+ return alert("The maximum of 7 administrators has been reached.");
+
+ const name=(first?el("firstAdminName").value:el("newAdminName").value).trim();
+
+ if(!name)return alert("Enter the administrator name.");
+
+ if(db.admins.some(a=>a.name.toLowerCase()===name.toLowerCase()))
+ return alert("That administrator name already exists.");
+
+ const userId=randomBytes(16);
+
+ const credential=await navigator.credentials.create({
+  publicKey:{
+   challenge:randomBytes(),
+   rp:{name:"YOUNG AMRIES OF THE LORD",id:location.hostname},
+   user:{id:userId,name:name+"@yaotl.local",displayName:name},
+   pubKeyCredParams:[
+    {type:"public-key",alg:-7},
+    {type:"public-key",alg:-257}
+   ],
+   authenticatorSelection:{
+    authenticatorAttachment:"platform",
+    residentKey:"preferred",
+    userVerification:"required"
+   },
+   timeout:60000,
+   attestation:"none"
+  }
+ });
+
+ if(!credential)throw new Error("Passkey registration was cancelled.");
+
+ db.admins.push({
+  id:Date.now()+Math.random(),
+  name,
+  credentialId:b64url(credential.rawId)
+ });
+
+ save();
+ alert("Administrator passkey registered successfully.");
+
+ if(first){
+  el("firstAdminName").value="";
+  showAdminLogin();
+ }else{
+  el("newAdminName").value="";
+  renderAdmin();
+ }
+
+ }catch(e){
+ alert(e.message||"Could not register a passkey on this device.");
+ }
+}
+
+async function adminPasskeyLogin(){
+ try{
+ requirePasskeys();
+
+ const name=el("adminNameLogin").value.trim();
+
+ const admin=db.admins.find(
+  a=>a.name.toLowerCase()===name.toLowerCase()
+ );
+
+ if(!admin)return alert("Administrator name not found.");
+
+ const credential=await navigator.credentials.get({
+  publicKey:{
+   challenge:randomBytes(),
+   rpId:location.hostname,
+   allowCredentials:[{
+    type:"public-key",
+    id:fromB64url(admin.credentialId)
+   }],
+   userVerification:"required",
+   timeout:60000
+  }
+ });
+
+ if(!credential||b64url(credential.rawId)!==admin.credentialId)
+ return alert("Administrator verification failed.");
+
+ session={type:"admin",adminId:admin.id};
+
+ renderAdmin();
+ el("adminLogin").classList.add("hidden");
+ el("adminPanel").classList.remove("hidden");
+
+ }catch(e){
+ alert(e.message||"Verification failed.");
+ }
 }
 
 function registerMember(){
@@ -272,44 +386,35 @@ function registerMember(){
  let pass=el("regPass").value;
  let pic=el("regPic").files[0];
 
- if(!name||!pass||!pic)return alert("Enter your name, password and picture.");
- if(pass.length<4)return alert("Password must have at least 4 characters.");
+ if(!name||!pass||!pic)
+ return alert("Enter your name, password and picture.");
+
+ if(pass.length<4)
+ return alert("Password must have at least 4 characters.");
+
  if(db.members.some(m=>m.name.toLowerCase()===name.toLowerCase()))
  return alert("This name is already registered.");
 
  let reader=new FileReader();
+
  reader.onload=()=>{
- db.members.push({
- id:Date.now(),name,pass,pic:reader.result,approved:false
- });
- save();
- alert("Registration submitted. Wait for approval.");
- el("regName").value="";
- el("regPass").value="";
- el("regPic").value="";
+  db.members.push({
+   id:Date.now(),
+   name,
+   pass,
+   pic:reader.result,
+   approved:false
+  });
+
+  save();
+  alert("Registration submitted. Wait for approval.");
+
+  el("regName").value="";
+  el("regPass").value="";
+  el("regPic").value="";
  };
+
  reader.readAsDataURL(pic);
-}
-
-function setupAdmin(){
- let a=el("newAdminPass").value;
- let b=el("newAdminPass2").value;
- if(a.length<8)return alert("Use at least 8 characters.");
- if(a!==b)return alert("Passwords do not match.");
- db.admin=a;
- save();
- alert("Administrator account created.");
- showAdminLogin();
-}
-
-function adminLogin(){
- if(el("adminPass").value!==db.admin)
- return alert("Incorrect password.");
-
- session={type:"admin"};
- renderAdmin();
- el("adminLogin").classList.add("hidden");
- el("adminPanel").classList.remove("hidden");
 }
 
 function memberLogin(){
@@ -317,13 +422,16 @@ function memberLogin(){
  let p=el("loginPass").value;
 
  let m=db.members.find(x=>
- x.name.toLowerCase()===n.toLowerCase()&&x.pass===p
+  x.name.toLowerCase()===n.toLowerCase()&&x.pass===p
  );
 
  if(!m)return alert("Incorrect name or password.");
- if(!m.approved)return alert("Your registration is awaiting approval.");
+
+ if(!m.approved)
+ return alert("Your registration is awaiting approval.");
 
  session={type:"member",id:m.id};
+
  renderMember();
  el("welcome").classList.add("hidden");
  el("memberPanel").classList.remove("hidden");
@@ -336,57 +444,111 @@ function logout(){
 }
 
 function renderAdmin(){
+ const current=db.admins.find(a=>a.id===session.adminId);
+
+ el("adminSignedInAs").textContent=
+ current?"Signed in as: "+current.name:"";
+
+ el("adminCount").textContent="("+db.admins.length+"/7)";
+
+ el("adminList").innerHTML=db.admins.map(a=>
+ `<div class="item">
+ <b>${esc(a.name)}</b>${a.id===session.adminId?" — You":""}
+ ${db.admins.length>1?
+ `<button class="danger" onclick="removeAdmin('${a.id}')">Remove administrator</button>`:""}
+ </div>`
+ ).join("")||"No administrators registered.";
+
  el("pendingList").innerHTML=db.members.filter(m=>!m.approved).map(m=>
- `<div class="item"><img class="avatar" src="${m.pic}">
+ `<div class="item">
+ <img class="avatar" src="${m.pic}">
  <p>${esc(m.name)}</p>
  <button onclick="approve(${m.id})">Approve</button>
- <button class="danger" onclick="reject(${m.id})">Reject</button></div>`
+ <button class="danger" onclick="reject(${m.id})">Reject</button>
+ </div>`
  ).join("")||"No pending registrations.";
 
  el("approvedList").innerHTML=db.members.filter(m=>m.approved).map(m=>
  `<div class="item">${esc(m.name)}
- <button class="danger" onclick="removeMember(${m.id})">Remove</button></div>`
+ <button class="danger" onclick="removeMember(${m.id})">Remove</button>
+ </div>`
  ).join("")||"No approved members.";
 
  el("adminNotice").value=db.notice;
 
  el("adminActivities").innerHTML=db.activities.map((a,i)=>
- `<div class="item"><b>${esc(a.title)}</b>
+ `<div class="item">
+ <b>${esc(a.title)}</b>
  <p>${esc(a.date)}<br>${esc(a.desc)}</p>
- <button class="danger" onclick="deleteActivity(${i})">Delete</button></div>`
+ <button class="danger" onclick="deleteActivity(${i})">Delete</button>
+ </div>`
  ).join("");
 
  el("questionList").innerHTML=db.questions.map((q,i)=>
  `<div class="item">${i+1}. ${esc(q.text)}
- <button class="danger" onclick="deleteQuestion(${i})">Delete</button></div>`
+ <button class="danger" onclick="deleteQuestion(${i})">Delete</button>
+ </div>`
  ).join("");
 
  el("adminResults").innerHTML=db.results.map((r,i)=>
- `<div class="item"><b>${esc(r.title)}</b><p>${esc(r.text)}</p>
- <button class="danger" onclick="deleteResult(${i})">Delete</button></div>`
+ `<div class="item">
+ <b>${esc(r.title)}</b><p>${esc(r.text)}</p>
+ <button class="danger" onclick="deleteResult(${i})">Delete</button>
+ </div>`
  ).join("");
 
  el("inbox").innerHTML=db.messages.map((m,i)=>
- `<div class="item"><b>${esc(m.name)}</b><p>${esc(m.text)}</p>
- <button class="danger" onclick="deleteMessage(${i})">Delete</button></div>`
+ `<div class="item">
+ <b>${esc(m.name)}</b><p>${esc(m.text)}</p>
+ <button class="danger" onclick="deleteMessage(${i})">Delete</button>
+ </div>`
  ).join("")||"No messages yet.";
+
+ el("allQuizResults").innerHTML=db.quizResults.slice().reverse().map(r=>
+ `<div class="item">
+ <b>${esc(r.name)}</b>
+ <p>${r.score} / ${r.total} correct — ${esc(r.date)}</p>
+ </div>`
+ ).join("")||"No quiz attempts yet.";
+}
+
+function removeAdmin(id){
+ if(!confirm("Remove this administrator's passkey from this browser?"))
+ return;
+
+ db.admins=db.admins.filter(a=>String(a.id)!==String(id));
+ save();
+
+ if(!db.admins.length){
+  session=null;
+  showAdminLogin();
+ }else if(String(session.adminId)===String(id)){
+  session=null;
+  hidePanels();
+ }else{
+  renderAdmin();
+ }
 }
 
 function approve(id){
  let m=db.members.find(x=>x.id===id);
  if(m)m.approved=true;
- save();renderAdmin();
+ save();
+ renderAdmin();
 }
 
 function reject(id){
  db.members=db.members.filter(x=>x.id!==id);
- save();renderAdmin();
+ save();
+ renderAdmin();
 }
 
 function removeMember(id){
  if(confirm("Remove this member?")){
- db.members=db.members.filter(x=>x.id!==id);
- save();renderAdmin();
+  db.members=db.members.filter(x=>x.id!==id);
+  db.quizResults=db.quizResults.filter(r=>r.memberId!==id);
+  save();
+  renderAdmin();
  }
 }
 
@@ -399,44 +561,64 @@ function saveNotice(){
 
 function addActivity(){
  let title=el("activityTitle").value.trim();
+
  if(!title)return alert("Enter a programme title.");
+
  db.activities.push({
- title,date:el("activityDate").value,desc:el("activityDesc").value
+  title,
+  date:el("activityDate").value,
+  desc:el("activityDesc").value
  });
+
  save();
+
  el("activityTitle").value="";
  el("activityDate").value="";
  el("activityDesc").value="";
+
  renderAdmin();
 }
 
 function deleteActivity(i){
- db.activities.splice(i,1);save();renderAdmin();
+ db.activities.splice(i,1);
+ save();
+ renderAdmin();
 }
 
 function addQuestion(){
  let text=el("qText").value.trim();
  let opts=[0,1,2,3].map(i=>el("opt"+i).value.trim());
- if(!text||opts.some(x=>!x))return alert("Complete all question fields.");
+
+ if(!text||opts.some(x=>!x))
+ return alert("Complete all question fields.");
 
  db.questions.push({
- text,opts,correct:+el("correct").value,
- seconds:Math.max(5,Math.min(180,+el("seconds").value||20))
+  text,
+  opts,
+  correct:+el("correct").value,
+  seconds:Math.max(5,Math.min(180,+el("seconds").value||20))
  });
 
  save();
+
  ["qText","opt0","opt1","opt2","opt3"].forEach(x=>el(x).value="");
+
  renderAdmin();
 }
 
 function deleteQuestion(i){
- db.questions.splice(i,1);save();renderAdmin();
+ db.questions.splice(i,1);
+ save();
+ renderAdmin();
 }
 
 function setQuiz(v){
- if(v&&!db.questions.length)return alert("Add a question first.");
+ if(v&&!db.questions.length)
+ return alert("Add a question first.");
+
  db.quizOpen=v;
  save();
+
  alert(v?"Quiz opened.":"Quiz closed.");
  renderAdmin();
 }
@@ -444,45 +626,77 @@ function setQuiz(v){
 function postResult(){
  let title=el("resultTitle").value.trim();
  let text=el("resultText").value.trim();
- if(!title||!text)return alert("Enter the title and results.");
+
+ if(!title||!text)
+ return alert("Enter the title and results.");
 
  db.results.unshift({title,text});
  save();
+
  el("resultTitle").value="";
  el("resultText").value="";
+
  renderAdmin();
 }
 
 function deleteResult(i){
- db.results.splice(i,1);save();renderAdmin();
+ db.results.splice(i,1);
+ save();
+ renderAdmin();
 }
 
 function deleteMessage(i){
- db.messages.splice(i,1);save();renderAdmin();
+ db.messages.splice(i,1);
+ save();
+ renderAdmin();
 }
 
 function renderMember(){
  let m=db.members.find(x=>x.id===session.id);
+
+ if(!m){logout();return;}
+
  el("memberWelcome").textContent="Welcome, "+m.name;
  el("noticeMember").textContent=db.notice;
  el("noticePublic").textContent=db.notice;
 
  el("memberActivities").innerHTML=db.activities.map(a=>
- `<div class="item"><b>${esc(a.title)}</b>
- <p>${esc(a.date)}<br>${esc(a.desc)}</p></div>`
+ `<div class="item">
+ <b>${esc(a.title)}</b>
+ <p>${esc(a.date)}<br>${esc(a.desc)}</p>
+ </div>`
  ).join("")||"No programmes posted yet.";
 
  el("memberResults").innerHTML=db.results.map(r=>
- `<div class="item"><b>${esc(r.title)}</b><p>${esc(r.text)}</p></div>`
+ `<div class="item">
+ <b>${esc(r.title)}</b><p>${esc(r.text)}</p>
+ </div>`
  ).join("")||"No results published yet.";
+
+ el("memberQuizHistory").innerHTML=db.quizResults
+ .filter(r=>r.memberId===m.id).slice().reverse().map(r=>
+ `<div class="item">
+ <b>${r.score} / ${r.total}</b>
+ <p>${esc(r.date)}</p>
+ </div>`
+ ).join("")||"You have not completed a quiz yet.";
 
  renderQuiz();
 }
 
 function renderQuiz(){
  let area=el("quizArea");
- if(!db.quizOpen){area.textContent="No quiz is currently available.";return;}
- if(!db.questions.length){area.textContent="No questions available.";return;}
+
+ if(!db.quizOpen){
+  area.textContent="No quiz is currently available.";
+  return;
+ }
+
+ if(!db.questions.length){
+  area.textContent="No questions available.";
+  return;
+ }
+
  area.innerHTML='<p>The quiz is open.</p><button onclick="startQuiz()">Start Quiz</button>';
 }
 
@@ -492,15 +706,35 @@ function startQuiz(){
 
  function show(){
   if(i>=db.questions.length){
-   area.innerHTML=`<h3>Quiz completed</h3>
-   <p>Your score: ${score} out of ${db.questions.length}</p>`;
+   clearInterval(timer);
+
+   let m=db.members.find(x=>x.id===session.id);
+
+   const result={
+    memberId:m.id,
+    name:m.name,
+    score,
+    total:db.questions.length,
+    date:new Date().toLocaleString()
+   };
+
+   db.quizResults.push(result);
+   save();
+
+   area.innerHTML=`
+   <h3>Quiz completed!</h3>
+   <p>Your score: <b>${score} out of ${db.questions.length}</b></p>
+   <p>Your result has been saved in My Quiz History.</p>`;
+
+   renderMember();
    return;
   }
 
   let q=db.questions[i],left=q.seconds;
   ended=false;
 
-  area.innerHTML=`<p>Question ${i+1} of ${db.questions.length}</p>
+  area.innerHTML=`
+  <p>Question ${i+1} of ${db.questions.length}</p>
   <h3>${esc(q.text)}</h3>
   ${q.opts.map((o,j)=>
    `<button class="secondary" onclick="answerQuiz(${j})">
@@ -510,44 +744,62 @@ function startQuiz(){
 
   window.answerQuiz=choice=>{
    if(ended)return;
+
    ended=true;
    clearInterval(timer);
+
    if(choice===q.correct)score++;
+
    i++;
    show();
   };
 
   timer=setInterval(()=>{
    left--;
+
    let c=el("count");
    if(c)c.textContent=left;
+
    if(left<=0){
     clearInterval(timer);
-    if(!ended){ended=true;i++;show();}
+
+    if(!ended){
+     ended=true;
+     i++;
+     show();
+    }
    }
   },1000);
  }
+
  show();
 }
 
 function sendMessage(){
  let text=el("memberMessage").value.trim();
  let m=db.members.find(x=>x.id===session.id);
+
  if(!text)return alert("Write a message first.");
 
  db.messages.unshift({name:m.name,text});
  save();
+
  el("memberMessage").value="";
  el("messageStatus").textContent="Message sent.";
 }
 
 function backupData(){
- let blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
+ let blob=new Blob([JSON.stringify(db,null,2)],{
+  type:"application/json"
+ });
+
  let url=URL.createObjectURL(blob);
  let a=document.createElement("a");
+
  a.href=url;
  a.download="young-amries-backup.json";
  a.click();
+
  URL.revokeObjectURL(url);
 }
 
@@ -555,4 +807,3 @@ el("noticePublic").textContent=db.notice;
 </script>
 </body>
 </html>
-
