@@ -31,16 +31,50 @@
 const KEY='yaotl_v3';
 const initial={members:[],admins:[],notice:'Welcome to YOUNG AMRIES OF THE LORD!',songLimit:120,programs:[],quizResults:[],songs:[],messages:[],published:[]};
 let db=loadDB(),current=null,role=null,quiz=null,timer=null,recorder=null,recordChunks=[],recordBlob=null;
-function loadDB(){try{return {...initial,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(initial)}}
-function save(){localStorage.setItem(KEY,JSON.stringify(db))}function el(id){return document.getElementById(id)}function msg(t){el('authMsg').textContent=t}
+function loadDB(){try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');return {...initial,...saved,members:Array.isArray(saved.members)?saved.members:[],admins:Array.isArray(saved.admins)?saved.admins:[],programs:Array.isArray(saved.programs)?saved.programs:[],quizResults:Array.isArray(saved.quizResults)?saved.quizResults:[],songs:Array.isArray(saved.songs)?saved.songs:[],messages:Array.isArray(saved.messages)?saved.messages:[],published:Array.isArray(saved.published)?saved.published:[]}}catch(e){return JSON.parse(JSON.stringify(initial))}}
+function el(id){return document.getElementById(id)}function msg(t){const box=el('authMsg');if(box)box.textContent=t}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){msg('Could not save data in this browser. Check available storage and try again.');return false}}
 function show(id){el(id).classList.remove('hidden')}function hide(id){el(id).classList.add('hidden')}
 function encodeFile(file,cb){const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(file)}
-function registerMember(){const name=el('regName').value.trim(),pass=el('regPass').value;if(!name||pass.length<4)return msg('Enter your name and a password of at least 4 characters.');if(db.members.some(m=>m.name.toLowerCase()===name.toLowerCase()))return msg('That member name is already registered.');const file=el('regPic').files[0];const finish=pic=>{db.members.push({name,pass,pic:pic||'',attempted:false,result:null});save();msg('Registration successful. You can now log in.');el('loginName').value=name;};if(file){if(file.size>700000)return msg('Please choose a picture smaller than 700 KB.');encodeFile(file,finish)}else finish('')}
-function memberLogin(){const name=el('loginName').value.trim(),pass=el('loginPass').value,m=db.members.find(x=>x.name.toLowerCase()===name.toLowerCase()&&x.pass===pass);if(!m)return msg('Incorrect member name or password.');current=m;role='member';openDashboard()}
-function showAdminLogin(){show('adminAuth');el('adminAuthTitle').textContent=db.admins.length?'Admin login':'First admin setup';el('adminAuthNote').textContent=db.admins.length?'Sign in with your admin account.':'Create the first administrator account.'}
+function registerMember(){
+ const name=el('regName').value.trim(),pass=el('regPass').value;
+ if(!name||pass.length<4){msg('Enter your full name and a password of at least 4 characters.');return}
+ if(db.members.some(m=>String(m.name).toLowerCase()===name.toLowerCase())){msg('That member name is already registered. Please use Member login.');return}
+ const file=el('regPic').files[0];
+ if(file&&file.size>700000){msg('Please choose a picture smaller than 700 KB.');return}
+ const finish=pic=>{
+  const member={name,pass,pic:pic||'',attempted:false,result:null};db.members.push(member);
+  if(!save()){db.members.pop();return}
+  current=member;role='member';el('regPass').value='';msg('Registration successful. Your member account is now open.');openDashboard();
+ };
+ if(file)encodeFile(file,finish);else finish('');
+}
+function memberLogin(){
+ const name=el('loginName').value.trim(),pass=el('loginPass').value;
+ if(!name||!pass){msg('Enter both your member name and password.');return}
+ const m=db.members.find(x=>String(x.name).toLowerCase()===name.toLowerCase()&&x.pass===pass);
+ if(!m){msg('Member login failed. Check your name and password, or register first.');return}
+ current=m;role='member';el('loginPass').value='';msg('Member login successful.');openDashboard();
+}
+function showAdminLogin(){
+ show('adminAuth');el('adminAuthTitle').textContent=db.admins.length?'Admin login':'First admin setup';
+ el('adminAuthNote').textContent=db.admins.length?'Enter the admin name and password you created.':'Create the first administrator account. Password must be at least 6 characters.';
+ el('adminName').value='';el('adminPass').value='';msg('');
+}
 function hideAdminLogin(){hide('adminAuth')}
-function adminAuthAction(){const name=el('adminName').value.trim(),pass=el('adminPass').value;if(!name||pass.length<6)return msg('Enter an admin name and password of at least 6 characters.');if(!db.admins.length){db.admins.push({name,pass});save();current=db.admins[0];role='admin';openDashboard();return}const a=db.admins.find(x=>x.name.toLowerCase()===name.toLowerCase()&&x.pass===pass);if(!a)return msg('Admin login details are incorrect.');current=a;role='admin';openDashboard()}
-function addAdmin(){const n=el('newAdminName').value.trim(),p=el('newAdminPass').value;if(db.admins.length>=7)return alert('Maximum of seven admins reached.');if(!n||p.length<6)return alert('Enter a name and password of at least 6 characters.');if(db.admins.some(a=>a.name.toLowerCase()===n.toLowerCase()))return alert('Admin name already exists.');db.admins.push({name:n,pass:p});save();renderAdmin();el('newAdminName').value='';el('newAdminPass').value=''}
+function adminAuthAction(){
+ const name=el('adminName').value.trim(),pass=el('adminPass').value;
+ if(!name||pass.length<6){msg('Enter an admin name and a password of at least 6 characters.');return}
+ if(!db.admins.length){
+  const first={name,pass};db.admins.push(first);
+  if(!save()){db.admins.pop();return}
+  current=first;role='admin';el('adminPass').value='';msg('First administrator created successfully.');openDashboard();return;
+ }
+ const a=db.admins.find(x=>String(x.name).toLowerCase()===name.toLowerCase()&&x.pass===pass);
+ if(!a){msg('Admin login failed. Check the admin name and password.');return}
+ current=a;role='admin';el('adminPass').value='';msg('Admin login successful.');openDashboard();
+}
+function addAdmin(){const n=el('newAdminName').value.trim(),p=el('newAdminPass').value;if(db.admins.length>=7)return alert('Maximum of seven admins reached.');if(!n||p.length<6)return alert('Enter a name and password of at least 6 characters.');if(db.admins.some(a=>a.name.toLowerCase()===n.toLowerCase()))return alert('Admin name already exists.');db.admins.push({name:n,pass:p});if(!save()){db.admins.pop();return}renderAdmin();el('newAdminName').value='';el('newAdminPass').value=''}
 function openDashboard(){hide('auth');if(role==='member'){show('memberArea');hide('adminArea');el('welcomeName').textContent='Welcome, '+current.name;renderMember()}else{show('adminArea');hide('memberArea');el('adminWelcome').textContent='Signed in as '+current.name;renderAdmin()}}
 function logout(){if(quiz&&!quiz.done)submitQuiz(true);current=null;role=null;quiz=null;if(timer)clearInterval(timer);hide('memberArea');hide('adminArea');show('auth');msg('You have logged out.')}
 function renderMember(){el('memberNotice').textContent=db.notice;el('songLimitLabel').textContent=db.songLimit;el('memberPrograms').innerHTML=db.programs.length?db.programs.map(p=>`<div class="item">${esc(p)}</div>`).join(''):'No programmes posted yet.';el('publicResults').innerHTML=db.published.length?db.published.map(p=>`<div class="item">${esc(p)}</div>`).join(''):'No results published yet.';updateQuizStatus()}
