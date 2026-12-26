@@ -1,809 +1,106 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>YOUNG AMRIES OF THE LORD</title>
 <style>
-:root{--navy:#10233f;--gold:#e5b84b;--paper:#f4f6fa}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--paper);color:#172235}
-header{background:linear-gradient(130deg,#10233f,#244c70);color:white;padding:28px 15px;text-align:center;border-bottom:5px solid var(--gold)}
-header h1{font-size:clamp(22px,5vw,34px)}
-.wrap{max-width:1000px;margin:22px auto;padding:0 14px}
-.card{background:white;padding:18px;margin:14px 0;border-radius:14px;box-shadow:0 4px 18px #14243a12}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-input,textarea,select,button{width:100%;padding:12px;margin:6px 0;border:1px solid #cbd3df;border-radius:8px;font:inherit}
-button{background:#173b60;color:white;border:0;font-weight:bold;cursor:pointer}
-.secondary{background:#e9eef5;color:#173b60}
-.danger{background:#a52c36}
-.hidden{display:none!important}
-.item{padding:12px;border:1px solid #e1e6ee;border-radius:10px;margin:9px 0}
-.avatar{width:65px;height:65px;border-radius:50%;object-fit:cover}
-.muted{color:#657187;font-size:14px}
-footer{text-align:center;padding:25px;color:#68758a}
-</style>
-</head>
+:root{--navy:#10233f;--gold:#e5b84b;--paper:#f4f6fa;--ink:#182235;--muted:#687386;--line:#dce2eb;--white:#fff;--red:#b42318;--green:#16804a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}header{background:linear-gradient(120deg,#10233f,#1c3b63);color:white;padding:22px 16px;text-align:center;border-bottom:4px solid var(--gold)}header h1{margin:0;font-size:clamp(21px,4vw,32px);letter-spacing:.5px}header p{margin:5px 0 0;color:#e8edf5}.wrap{max-width:980px;margin:22px auto;padding:0 14px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;margin:14px 0;box-shadow:0 4px 16px #12233b0a}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}h2,h3{color:var(--navy);margin-top:0}label{display:block;font-weight:650;margin:10px 0 5px}input,textarea,select{width:100%;padding:11px 12px;border:1px solid #cbd4e1;border-radius:9px;font:inherit;background:white}textarea{min-height:90px;resize:vertical}button,.btn{border:0;border-radius:9px;background:var(--navy);color:white;padding:11px 15px;font:inherit;font-weight:650;cursor:pointer;margin:5px 5px 5px 0}button.secondary{background:#e9eef5;color:var(--navy)}button.gold{background:var(--gold);color:#17243a}button.danger{background:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}.muted{color:var(--muted)}.notice{background:#fff8e6;border-left:4px solid var(--gold);padding:12px;border-radius:8px}.pill{display:inline-block;background:#edf2f8;border-radius:30px;padding:4px 10px;font-size:13px}.q{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.q p{font-weight:700;margin:0 0 10px}.option{display:flex;gap:9px;align-items:flex-start;padding:8px;border-radius:8px;font-weight:400}.option input{width:auto;margin-top:5px}.timer{position:sticky;top:0;background:#fff2cc;border:1px solid #f0d27c;padding:10px;border-radius:10px;text-align:center;font-weight:800;font-size:20px;z-index:2}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.small{font-size:13px}.result{background:#eef8f1;border:1px solid #b9e2c6;padding:14px;border-radius:10px}.dangertext{color:var(--red);font-weight:700}audio{width:100%;margin:8px 0}img.avatar{width:64px;height:64px;object-fit:cover;border-radius:50%;border:2px solid var(--gold)}.item{padding:12px;border:1px solid var(--line);border-radius:10px;margin:9px 0;overflow-wrap:anywhere}footer{text-align:center;color:var(--muted);padding:24px;font-size:13px}
+</style></head>
 <body>
-
-<header>
-<h1>YOUNG AMRIES OF THE LORD</h1>
-<p>Growing in faith, knowledge and unity</p>
-</header>
-
+<header><h1>YOUNG AMRIES OF THE LORD</h1><p>Growing in faith, knowledge and service</p></header>
 <main class="wrap">
-
-<section id="welcome" class="card">
-<h2>Welcome</h2>
-<p>A place for members to learn, participate and celebrate together.</p>
-<div id="noticePublic" class="item"></div>
-
-<div class="grid">
-<div>
-<h2>Member Registration</h2>
-<input id="regName" placeholder="Full name">
-<input id="regPass" type="password" placeholder="Create password">
-<label>Profile picture</label>
-<input id="regPic" type="file" accept="image/*">
-<button onclick="registerMember()">Register</button>
-<p class="muted">Your account requires administrator approval.</p>
-</div>
-
-<div>
-<h2>Member Login</h2>
-<input id="loginName" placeholder="Full name">
-<input id="loginPass" type="password" placeholder="Password">
-<button onclick="memberLogin()">Sign in</button>
-<hr>
-<h2>Administration</h2>
-<button class="secondary" onclick="showAdminLogin()">Administrator Login</button>
-</div>
-</div>
-</section>
-
-<section id="adminLogin" class="card hidden">
-<h2>Administrator Access</h2>
-<p>Use your device's supported face or fingerprint verification.</p>
-
-<div id="setupArea">
-<p>Register the first administrator passkey.</p>
-<input id="firstAdminName" placeholder="Administrator name">
-<button onclick="registerAdminPasskey(true)">Register First Administrator</button>
-</div>
-
-<div id="adminSignArea" class="hidden">
-<input id="adminNameLogin" placeholder="Administrator name">
-<button onclick="adminPasskeyLogin()">Verify with Face / Fingerprint</button>
-</div>
-
-<button class="secondary" onclick="hidePanels()">Back</button>
-<p class="muted">Passkeys require HTTPS and a supported browser. Your device may request its screen-lock PIN instead of biometrics.</p>
-</section>
-
-<section id="memberPanel" class="hidden">
-<div class="card">
-<h2 id="memberWelcome">Member Dashboard</h2>
-<button class="secondary" onclick="logout()">Sign out</button>
-<div id="noticeMember" class="item"></div>
-</div>
-
-<div class="grid">
-<div class="card">
-<h2>Programmes</h2>
-<div id="memberActivities"></div>
-</div>
-
-<div class="card">
-<h2>Bible Quiz</h2>
-<div id="quizArea"></div>
-</div>
-
-<div class="card">
-<h2>My Quiz History</h2>
-<div id="memberQuizHistory"></div>
-</div>
-
-<div class="card">
-<h2>Published Results</h2>
-<div id="memberResults"></div>
-</div>
-
-<div class="card">
-<h2>Message Administration</h2>
-<textarea id="memberMessage" placeholder="Write your message"></textarea>
-<button onclick="sendMessage()">Send Message</button>
-<div id="messageStatus"></div>
-</div>
-</div>
-</section>
-
-<section id="adminPanel" class="hidden">
-<div class="card">
-<h2>Administrator Dashboard</h2>
-<p id="adminSignedInAs" class="muted"></p>
-<button class="secondary" onclick="logout()">Sign out</button>
-</div>
-
-<div class="grid">
-
-<div class="card">
-<h2>Administrator Accounts <span id="adminCount"></span></h2>
-<div id="adminList"></div>
-<input id="newAdminName" placeholder="New administrator name">
-<button onclick="registerAdminPasskey(false)">Add Administrator with Face / Fingerprint</button>
-<p class="muted">Maximum: 7 administrators.</p>
-</div>
-
-<div class="card">
-<h2>Pending Registrations</h2>
-<div id="pendingList"></div>
-<h2>Approved Members</h2>
-<div id="approvedList"></div>
-</div>
-
-<div class="card">
-<h2>Member Announcement</h2>
-<textarea id="adminNotice"></textarea>
-<button onclick="saveNotice()">Save Announcement</button>
-</div>
-
-<div class="card">
-<h2>Add Programme</h2>
-<input id="activityTitle" placeholder="Programme title">
-<input id="activityDate" type="datetime-local">
-<textarea id="activityDesc" placeholder="Programme description"></textarea>
-<button onclick="addActivity()">Add Programme</button>
-<div id="adminActivities"></div>
-</div>
-
-<div class="card">
-<h2>Create Bible Quiz Question</h2>
-<input id="qText" placeholder="Enter question">
-<input id="opt0" placeholder="Option A">
-<input id="opt1" placeholder="Option B">
-<input id="opt2" placeholder="Option C">
-<input id="opt3" placeholder="Option D">
-
-<select id="correct">
-<option value="0">Correct answer A</option>
-<option value="1">Correct answer B</option>
-<option value="2">Correct answer C</option>
-<option value="3">Correct answer D</option>
-</select>
-
-<label>Time in seconds</label>
-<input id="seconds" type="number" value="20" min="5" max="180">
-
-<button onclick="addQuestion()">Add Question</button>
-<div id="questionList"></div>
-<button onclick="setQuiz(true)">Publish / Open Quiz</button>
-<button class="danger" onclick="setQuiz(false)">Close Quiz</button>
-</div>
-
-<div class="card">
-<h2>Quiz Results from Members</h2>
-<div id="allQuizResults"></div>
-</div>
-
-<div class="card">
-<h2>Publish Results</h2>
-<input id="resultTitle" placeholder="Result title">
-<textarea id="resultText" placeholder="Write results"></textarea>
-<button onclick="postResult()">Publish Result</button>
-<div id="adminResults"></div>
-</div>
-
-<div class="card">
-<h2>Messages from Members</h2>
-<div id="inbox"></div>
-</div>
-
-<div class="card">
-<h2>Data Backup</h2>
-<button onclick="backupData()">Download Backup</button>
-</div>
-
-</div>
-</section>
-
-</main>
-
-<footer>YOUNG AMRIES OF THE LORD</footer>
-
+<section id="auth" class="panel"><h2>Welcome</h2><p class="muted">Register to join or sign in to your account.</p><div class="grid"><div><h3>Member registration</h3><label>Full name</label><input id="regName" autocomplete="name"><label>Password</label><input id="regPass" type="password" autocomplete="new-password"><label>Profile picture (optional)</label><input id="regPic" type="file" accept="image/*"><button onclick="registerMember()">Register and continue</button></div><div><h3>Member login</h3><label>Name</label><input id="loginName"><label>Password</label><input id="loginPass" type="password"><button onclick="memberLogin()">Member login</button><hr><h3>Administration</h3><p class="small muted">First-time setup creates the first admin. Admin accounts are limited to seven on this browser.</p><button class="secondary" onclick="showAdminLogin()">Admin setup / login</button></div></div><div id="adminAuth" class="hidden"><hr><h3 id="adminAuthTitle">Admin setup</h3><label>Admin name</label><input id="adminName"><label>Admin password</label><input id="adminPass" type="password"><button onclick="adminAuthAction()">Continue</button><button class="secondary" onclick="hideAdminLogin()">Cancel</button><p class="small muted" id="adminAuthNote"></p></div><p id="authMsg" role="status"></p></section>
+<section id="memberArea" class="hidden"><div class="panel"><div class="row"><div><h2 id="welcomeName">Member area</h2><p class="muted">Your member dashboard</p></div><div style="text-align:right"><button class="secondary" onclick="logout()">Log out</button></div></div><div class="notice"><b>Message from administration</b><div id="memberNotice">Welcome!</div></div></div>
+<div class="panel"><h2>Programmes</h2><div id="memberPrograms" class="muted">No programmes posted yet.</div></div>
+<div class="panel"><h2>Bible Quiz</h2><p>30 questions · 10 minutes overall · One attempt only.</p><div id="quizStatus"></div><button id="startQuizBtn" onclick="startQuiz()">Start Bible quiz</button><div id="quizArea" class="hidden"><div class="timer">Time remaining: <span id="timeLeft">10:00</span></div><div id="quizQuestions"></div><button class="gold" onclick="submitQuiz(false)">Submit quiz</button></div><div id="myResult"></div></div>
+<div class="panel"><h2>Singing</h2><p>Record a performance or upload an audio file. Maximum duration: <b id="songLimitLabel">120</b> seconds.</p><label>Record your singing</label><div class="row"><button id="recordBtn" onclick="toggleRecording()">Start recording</button><span id="recordStatus" class="muted small">Microphone permission may be requested.</span></div><audio id="recordPreview" controls class="hidden"></audio><label>Or upload an audio recording</label><input id="songFile" type="file" accept="audio/*"><label>Performance title (optional)</label><input id="songTitle" placeholder="Song title"><button onclick="submitSong()">Submit singing</button><p id="songMsg" class="small"></p></div>
+<div class="panel"><h2>Message administration</h2><textarea id="memberMessage" placeholder="Write your message..."></textarea><button onclick="sendMessage()">Send message</button><p id="messageMsg" class="small"></p></div><div class="panel"><h2>Published results</h2><div id="publicResults" class="muted">No results published yet.</div></div></section>
+<section id="adminArea" class="hidden"><div class="panel"><div class="row"><div><h2>Administration dashboard</h2><p class="muted" id="adminWelcome"></p></div><div style="text-align:right"><button class="secondary" onclick="logout()">Log out</button></div></div><p class="notice">This standalone version stores data in this browser only. It is a prototype, not secure shared hosting.</p></div>
+<div class="panel"><h3>Admin accounts <span class="pill">Maximum 7</span></h3><div id="adminList"></div><div class="grid"><div><label>New admin name</label><input id="newAdminName"></div><div><label>New admin password</label><input id="newAdminPass" type="password"></div></div><button onclick="addAdmin()">Add admin</button><p class="small muted">Password login is used in this HTML prototype. Face/fingerprint sign-in requires a secure WebAuthn server and cannot be securely implemented with browser storage alone.</p></div>
+<div class="panel"><h3>Announcement</h3><textarea id="noticeEdit"></textarea><button onclick="saveNotice()">Save announcement</button></div>
+<div class="panel"><h3>Song duration setting</h3><label>Maximum performance length (seconds)</label><input id="songLimitEdit" type="number" min="10" max="600"><button onclick="saveSongLimit()">Save duration</button></div>
+<div class="panel"><h3>Programmes</h3><label>Programme title/details</label><input id="programInput"><button onclick="addProgram()">Post programme</button><div id="adminPrograms"></div></div>
+<div class="panel"><h3>Member quiz results</h3><div id="adminQuizResults"></div></div>
+<div class="panel"><h3>Singing submissions</h3><div id="adminSongs"></div></div>
+<div class="panel"><h3>Messages from members</h3><div id="adminMessages"></div></div>
+<div class="panel"><h3>Publish a result / announcement</h3><label>Result or notice</label><textarea id="publishInput"></textarea><button onclick="publishResult()">Publish for members</button><div id="publishedAdmin"></div></div>
+<div class="panel"><h3>Backup</h3><button class="secondary" onclick="exportBackup()">Download browser data backup</button><p class="small muted">Keep backups safe. Do not share passwords or private member information.</p></div></section>
+</main><footer>YOUNG AMRIES OF THE LORD</footer>
 <script>
-const KEY="yaotl_data_v2";
-
-let db=JSON.parse(localStorage.getItem(KEY)||"null")||{
- admins:[],
- members:[],
- notice:"Welcome to Young Amries of the Lord!",
- activities:[],
- questions:[],
- quizOpen:false,
- results:[],
- messages:[],
- quizResults:[]
-};
-
-if(!Array.isArray(db.admins))db.admins=[];
-if(!Array.isArray(db.quizResults))db.quizResults=[];
-
-let session=null;
-let timer=null;
-
-const el=id=>document.getElementById(id);
-
-function save(){
- localStorage.setItem(KEY,JSON.stringify(db));
-}
-
-function esc(s){
- return String(s??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function hidePanels(){
- ["adminLogin","memberPanel","adminPanel"].forEach(x=>el(x).classList.add("hidden"));
- el("welcome").classList.remove("hidden");
-}
-
-function showAdminLogin(){
- el("welcome").classList.add("hidden");
- el("adminPanel").classList.add("hidden");
- el("memberPanel").classList.add("hidden");
- el("adminLogin").classList.remove("hidden");
-
- el("setupArea").classList.toggle("hidden",db.admins.length>0);
- el("adminSignArea").classList.toggle("hidden",db.admins.length===0);
-}
-
-function randomBytes(n=32){
- const a=new Uint8Array(n);
- crypto.getRandomValues(a);
- return a;
-}
-
-function b64url(buf){
- return btoa(String.fromCharCode(...new Uint8Array(buf)))
- .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-}
-
-function fromB64url(s){
- s=s.replace(/-/g,"+").replace(/_/g,"/");
- while(s.length%4)s+="=";
- return Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-}
-
-function requirePasskeys(){
- if(!window.PublicKeyCredential||!navigator.credentials)
- throw new Error("This browser does not support passkeys. Try an updated browser.");
- if(!window.isSecureContext)
- throw new Error("Passkeys require a secure HTTPS website.");
-}
-
-async function registerAdminPasskey(first){
- try{
- requirePasskeys();
-
- if(db.admins.length>=7)
- return alert("The maximum of 7 administrators has been reached.");
-
- const name=(first?el("firstAdminName").value:el("newAdminName").value).trim();
-
- if(!name)return alert("Enter the administrator name.");
-
- if(db.admins.some(a=>a.name.toLowerCase()===name.toLowerCase()))
- return alert("That administrator name already exists.");
-
- const userId=randomBytes(16);
-
- const credential=await navigator.credentials.create({
-  publicKey:{
-   challenge:randomBytes(),
-   rp:{name:"YOUNG AMRIES OF THE LORD",id:location.hostname},
-   user:{id:userId,name:name+"@yaotl.local",displayName:name},
-   pubKeyCredParams:[
-    {type:"public-key",alg:-7},
-    {type:"public-key",alg:-257}
-   ],
-   authenticatorSelection:{
-    authenticatorAttachment:"platform",
-    residentKey:"preferred",
-    userVerification:"required"
-   },
-   timeout:60000,
-   attestation:"none"
-  }
- });
-
- if(!credential)throw new Error("Passkey registration was cancelled.");
-
- db.admins.push({
-  id:Date.now()+Math.random(),
-  name,
-  credentialId:b64url(credential.rawId)
- });
-
- save();
- alert("Administrator passkey registered successfully.");
-
- if(first){
-  el("firstAdminName").value="";
-  showAdminLogin();
- }else{
-  el("newAdminName").value="";
-  renderAdmin();
- }
-
- }catch(e){
- alert(e.message||"Could not register a passkey on this device.");
- }
-}
-
-async function adminPasskeyLogin(){
- try{
- requirePasskeys();
-
- const name=el("adminNameLogin").value.trim();
-
- const admin=db.admins.find(
-  a=>a.name.toLowerCase()===name.toLowerCase()
- );
-
- if(!admin)return alert("Administrator name not found.");
-
- const credential=await navigator.credentials.get({
-  publicKey:{
-   challenge:randomBytes(),
-   rpId:location.hostname,
-   allowCredentials:[{
-    type:"public-key",
-    id:fromB64url(admin.credentialId)
-   }],
-   userVerification:"required",
-   timeout:60000
-  }
- });
-
- if(!credential||b64url(credential.rawId)!==admin.credentialId)
- return alert("Administrator verification failed.");
-
- session={type:"admin",adminId:admin.id};
-
- renderAdmin();
- el("adminLogin").classList.add("hidden");
- el("adminPanel").classList.remove("hidden");
-
- }catch(e){
- alert(e.message||"Verification failed.");
- }
-}
-
-function registerMember(){
- let name=el("regName").value.trim();
- let pass=el("regPass").value;
- let pic=el("regPic").files[0];
-
- if(!name||!pass||!pic)
- return alert("Enter your name, password and picture.");
-
- if(pass.length<4)
- return alert("Password must have at least 4 characters.");
-
- if(db.members.some(m=>m.name.toLowerCase()===name.toLowerCase()))
- return alert("This name is already registered.");
-
- let reader=new FileReader();
-
- reader.onload=()=>{
-  db.members.push({
-   id:Date.now(),
-   name,
-   pass,
-   pic:reader.result,
-   approved:false
-  });
-
-  save();
-  alert("Registration submitted. Wait for approval.");
-
-  el("regName").value="";
-  el("regPass").value="";
-  el("regPic").value="";
- };
-
- reader.readAsDataURL(pic);
-}
-
-function memberLogin(){
- let n=el("loginName").value.trim();
- let p=el("loginPass").value;
-
- let m=db.members.find(x=>
-  x.name.toLowerCase()===n.toLowerCase()&&x.pass===p
- );
-
- if(!m)return alert("Incorrect name or password.");
-
- if(!m.approved)
- return alert("Your registration is awaiting approval.");
-
- session={type:"member",id:m.id};
-
- renderMember();
- el("welcome").classList.add("hidden");
- el("memberPanel").classList.remove("hidden");
-}
-
-function logout(){
- session=null;
- if(timer)clearInterval(timer);
- hidePanels();
-}
-
-function renderAdmin(){
- const current=db.admins.find(a=>a.id===session.adminId);
-
- el("adminSignedInAs").textContent=
- current?"Signed in as: "+current.name:"";
-
- el("adminCount").textContent="("+db.admins.length+"/7)";
-
- el("adminList").innerHTML=db.admins.map(a=>
- `<div class="item">
- <b>${esc(a.name)}</b>${a.id===session.adminId?" — You":""}
- ${db.admins.length>1?
- `<button class="danger" onclick="removeAdmin('${a.id}')">Remove administrator</button>`:""}
- </div>`
- ).join("")||"No administrators registered.";
-
- el("pendingList").innerHTML=db.members.filter(m=>!m.approved).map(m=>
- `<div class="item">
- <img class="avatar" src="${m.pic}">
- <p>${esc(m.name)}</p>
- <button onclick="approve(${m.id})">Approve</button>
- <button class="danger" onclick="reject(${m.id})">Reject</button>
- </div>`
- ).join("")||"No pending registrations.";
-
- el("approvedList").innerHTML=db.members.filter(m=>m.approved).map(m=>
- `<div class="item">${esc(m.name)}
- <button class="danger" onclick="removeMember(${m.id})">Remove</button>
- </div>`
- ).join("")||"No approved members.";
-
- el("adminNotice").value=db.notice;
-
- el("adminActivities").innerHTML=db.activities.map((a,i)=>
- `<div class="item">
- <b>${esc(a.title)}</b>
- <p>${esc(a.date)}<br>${esc(a.desc)}</p>
- <button class="danger" onclick="deleteActivity(${i})">Delete</button>
- </div>`
- ).join("");
-
- el("questionList").innerHTML=db.questions.map((q,i)=>
- `<div class="item">${i+1}. ${esc(q.text)}
- <button class="danger" onclick="deleteQuestion(${i})">Delete</button>
- </div>`
- ).join("");
-
- el("adminResults").innerHTML=db.results.map((r,i)=>
- `<div class="item">
- <b>${esc(r.title)}</b><p>${esc(r.text)}</p>
- <button class="danger" onclick="deleteResult(${i})">Delete</button>
- </div>`
- ).join("");
-
- el("inbox").innerHTML=db.messages.map((m,i)=>
- `<div class="item">
- <b>${esc(m.name)}</b><p>${esc(m.text)}</p>
- <button class="danger" onclick="deleteMessage(${i})">Delete</button>
- </div>`
- ).join("")||"No messages yet.";
-
- el("allQuizResults").innerHTML=db.quizResults.slice().reverse().map(r=>
- `<div class="item">
- <b>${esc(r.name)}</b>
- <p>${r.score} / ${r.total} correct — ${esc(r.date)}</p>
- </div>`
- ).join("")||"No quiz attempts yet.";
-}
-
-function removeAdmin(id){
- if(!confirm("Remove this administrator's passkey from this browser?"))
- return;
-
- db.admins=db.admins.filter(a=>String(a.id)!==String(id));
- save();
-
- if(!db.admins.length){
-  session=null;
-  showAdminLogin();
- }else if(String(session.adminId)===String(id)){
-  session=null;
-  hidePanels();
- }else{
-  renderAdmin();
- }
-}
-
-function approve(id){
- let m=db.members.find(x=>x.id===id);
- if(m)m.approved=true;
- save();
- renderAdmin();
-}
-
-function reject(id){
- db.members=db.members.filter(x=>x.id!==id);
- save();
- renderAdmin();
-}
-
-function removeMember(id){
- if(confirm("Remove this member?")){
-  db.members=db.members.filter(x=>x.id!==id);
-  db.quizResults=db.quizResults.filter(r=>r.memberId!==id);
-  save();
-  renderAdmin();
- }
-}
-
-function saveNotice(){
- db.notice=el("adminNotice").value.trim();
- save();
- alert("Announcement saved.");
- renderAdmin();
-}
-
-function addActivity(){
- let title=el("activityTitle").value.trim();
-
- if(!title)return alert("Enter a programme title.");
-
- db.activities.push({
-  title,
-  date:el("activityDate").value,
-  desc:el("activityDesc").value
- });
-
- save();
-
- el("activityTitle").value="";
- el("activityDate").value="";
- el("activityDesc").value="";
-
- renderAdmin();
-}
-
-function deleteActivity(i){
- db.activities.splice(i,1);
- save();
- renderAdmin();
-}
-
-function addQuestion(){
- let text=el("qText").value.trim();
- let opts=[0,1,2,3].map(i=>el("opt"+i).value.trim());
-
- if(!text||opts.some(x=>!x))
- return alert("Complete all question fields.");
-
- db.questions.push({
-  text,
-  opts,
-  correct:+el("correct").value,
-  seconds:Math.max(5,Math.min(180,+el("seconds").value||20))
- });
-
- save();
-
- ["qText","opt0","opt1","opt2","opt3"].forEach(x=>el(x).value="");
-
- renderAdmin();
-}
-
-function deleteQuestion(i){
- db.questions.splice(i,1);
- save();
- renderAdmin();
-}
-
-function setQuiz(v){
- if(v&&!db.questions.length)
- return alert("Add a question first.");
-
- db.quizOpen=v;
- save();
-
- alert(v?"Quiz opened.":"Quiz closed.");
- renderAdmin();
-}
-
-function postResult(){
- let title=el("resultTitle").value.trim();
- let text=el("resultText").value.trim();
-
- if(!title||!text)
- return alert("Enter the title and results.");
-
- db.results.unshift({title,text});
- save();
-
- el("resultTitle").value="";
- el("resultText").value="";
-
- renderAdmin();
-}
-
-function deleteResult(i){
- db.results.splice(i,1);
- save();
- renderAdmin();
-}
-
-function deleteMessage(i){
- db.messages.splice(i,1);
- save();
- renderAdmin();
-}
-
-function renderMember(){
- let m=db.members.find(x=>x.id===session.id);
-
- if(!m){logout();return;}
-
- el("memberWelcome").textContent="Welcome, "+m.name;
- el("noticeMember").textContent=db.notice;
- el("noticePublic").textContent=db.notice;
-
- el("memberActivities").innerHTML=db.activities.map(a=>
- `<div class="item">
- <b>${esc(a.title)}</b>
- <p>${esc(a.date)}<br>${esc(a.desc)}</p>
- </div>`
- ).join("")||"No programmes posted yet.";
-
- el("memberResults").innerHTML=db.results.map(r=>
- `<div class="item">
- <b>${esc(r.title)}</b><p>${esc(r.text)}</p>
- </div>`
- ).join("")||"No results published yet.";
-
- el("memberQuizHistory").innerHTML=db.quizResults
- .filter(r=>r.memberId===m.id).slice().reverse().map(r=>
- `<div class="item">
- <b>${r.score} / ${r.total}</b>
- <p>${esc(r.date)}</p>
- </div>`
- ).join("")||"You have not completed a quiz yet.";
-
- renderQuiz();
-}
-
-function renderQuiz(){
- let area=el("quizArea");
-
- if(!db.quizOpen){
-  area.textContent="No quiz is currently available.";
-  return;
- }
-
- if(!db.questions.length){
-  area.textContent="No questions available.";
-  return;
- }
-
- area.innerHTML='<p>The quiz is open.</p><button onclick="startQuiz()">Start Quiz</button>';
-}
-
-function startQuiz(){
- let i=0,score=0,ended=false;
- const area=el("quizArea");
-
- function show(){
-  if(i>=db.questions.length){
-   clearInterval(timer);
-
-   let m=db.members.find(x=>x.id===session.id);
-
-   const result={
-    memberId:m.id,
-    name:m.name,
-    score,
-    total:db.questions.length,
-    date:new Date().toLocaleString()
-   };
-
-   db.quizResults.push(result);
-   save();
-
-   area.innerHTML=`
-   <h3>Quiz completed!</h3>
-   <p>Your score: <b>${score} out of ${db.questions.length}</b></p>
-   <p>Your result has been saved in My Quiz History.</p>`;
-
-   renderMember();
-   return;
-  }
-
-  let q=db.questions[i],left=q.seconds;
-  ended=false;
-
-  area.innerHTML=`
-  <p>Question ${i+1} of ${db.questions.length}</p>
-  <h3>${esc(q.text)}</h3>
-  ${q.opts.map((o,j)=>
-   `<button class="secondary" onclick="answerQuiz(${j})">
-   ${String.fromCharCode(65+j)}. ${esc(o)}</button>`
-  ).join("")}
-  <p>Time remaining: <b id="count">${left}</b> seconds</p>`;
-
-  window.answerQuiz=choice=>{
-   if(ended)return;
-
-   ended=true;
-   clearInterval(timer);
-
-   if(choice===q.correct)score++;
-
-   i++;
-   show();
-  };
-
-  timer=setInterval(()=>{
-   left--;
-
-   let c=el("count");
-   if(c)c.textContent=left;
-
-   if(left<=0){
-    clearInterval(timer);
-
-    if(!ended){
-     ended=true;
-     i++;
-     show();
-    }
-   }
-  },1000);
- }
-
- show();
-}
-
-function sendMessage(){
- let text=el("memberMessage").value.trim();
- let m=db.members.find(x=>x.id===session.id);
-
- if(!text)return alert("Write a message first.");
-
- db.messages.unshift({name:m.name,text});
- save();
-
- el("memberMessage").value="";
- el("messageStatus").textContent="Message sent.";
-}
-
-function backupData(){
- let blob=new Blob([JSON.stringify(db,null,2)],{
-  type:"application/json"
- });
-
- let url=URL.createObjectURL(blob);
- let a=document.createElement("a");
-
- a.href=url;
- a.download="young-amries-backup.json";
- a.click();
-
- URL.revokeObjectURL(url);
-}
-
-el("noticePublic").textContent=db.notice;
-</script>
-</body>
-</html>
+const KEY='yaotl_v3';
+const initial={members:[],admins:[],notice:'Welcome to YOUNG AMRIES OF THE LORD!',songLimit:120,programs:[],quizResults:[],songs:[],messages:[],published:[]};
+let db=loadDB(),current=null,role=null,quiz=null,timer=null,recorder=null,recordChunks=[],recordBlob=null;
+function loadDB(){try{return {...initial,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(initial)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}function el(id){return document.getElementById(id)}function msg(t){el('authMsg').textContent=t}
+function show(id){el(id).classList.remove('hidden')}function hide(id){el(id).classList.add('hidden')}
+function encodeFile(file,cb){const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(file)}
+function registerMember(){const name=el('regName').value.trim(),pass=el('regPass').value;if(!name||pass.length<4)return msg('Enter your name and a password of at least 4 characters.');if(db.members.some(m=>m.name.toLowerCase()===name.toLowerCase()))return msg('That member name is already registered.');const file=el('regPic').files[0];const finish=pic=>{db.members.push({name,pass,pic:pic||'',attempted:false,result:null});save();msg('Registration successful. You can now log in.');el('loginName').value=name;};if(file){if(file.size>700000)return msg('Please choose a picture smaller than 700 KB.');encodeFile(file,finish)}else finish('')}
+function memberLogin(){const name=el('loginName').value.trim(),pass=el('loginPass').value,m=db.members.find(x=>x.name.toLowerCase()===name.toLowerCase()&&x.pass===pass);if(!m)return msg('Incorrect member name or password.');current=m;role='member';openDashboard()}
+function showAdminLogin(){show('adminAuth');el('adminAuthTitle').textContent=db.admins.length?'Admin login':'First admin setup';el('adminAuthNote').textContent=db.admins.length?'Sign in with your admin account.':'Create the first administrator account.'}
+function hideAdminLogin(){hide('adminAuth')}
+function adminAuthAction(){const name=el('adminName').value.trim(),pass=el('adminPass').value;if(!name||pass.length<6)return msg('Enter an admin name and password of at least 6 characters.');if(!db.admins.length){db.admins.push({name,pass});save();current=db.admins[0];role='admin';openDashboard();return}const a=db.admins.find(x=>x.name.toLowerCase()===name.toLowerCase()&&x.pass===pass);if(!a)return msg('Admin login details are incorrect.');current=a;role='admin';openDashboard()}
+function addAdmin(){const n=el('newAdminName').value.trim(),p=el('newAdminPass').value;if(db.admins.length>=7)return alert('Maximum of seven admins reached.');if(!n||p.length<6)return alert('Enter a name and password of at least 6 characters.');if(db.admins.some(a=>a.name.toLowerCase()===n.toLowerCase()))return alert('Admin name already exists.');db.admins.push({name:n,pass:p});save();renderAdmin();el('newAdminName').value='';el('newAdminPass').value=''}
+function openDashboard(){hide('auth');if(role==='member'){show('memberArea');hide('adminArea');el('welcomeName').textContent='Welcome, '+current.name;renderMember()}else{show('adminArea');hide('memberArea');el('adminWelcome').textContent='Signed in as '+current.name;renderAdmin()}}
+function logout(){if(quiz&&!quiz.done)submitQuiz(true);current=null;role=null;quiz=null;if(timer)clearInterval(timer);hide('memberArea');hide('adminArea');show('auth');msg('You have logged out.')}
+function renderMember(){el('memberNotice').textContent=db.notice;el('songLimitLabel').textContent=db.songLimit;el('memberPrograms').innerHTML=db.programs.length?db.programs.map(p=>`<div class="item">${esc(p)}</div>`).join(''):'No programmes posted yet.';el('publicResults').innerHTML=db.published.length?db.published.map(p=>`<div class="item">${esc(p)}</div>`).join(''):'No results published yet.';updateQuizStatus()}
+function updateQuizStatus(){const r=db.quizResults.find(x=>x.name===current.name);if(current.attempted||r){el('quizStatus').innerHTML='<p class="notice">You have used your one quiz attempt.</p>';el('startQuizBtn').disabled=true;el('myResult').innerHTML=r?resultHTML(r):'<p>Your quiz has been submitted.</p>'}else{el('quizStatus').textContent='You have not taken the quiz yet.';el('startQuizBtn').disabled=false;el('myResult').innerHTML=''}}
+const mc=[
+// First 8 questions from the member's supplied set (multiple choice)
+['How old was Joseph when his brothers sold him into slavery?',['20 years','30 years','17 years','40 years'],2],
+['Which king asked for the head of John the Baptist on a platter?',['King Herod','King Saul','King Pharaoh','King Nebuchadnezzar'],0],
+['What was the name of the high priest who tore his robe during Jesus’ trial?',['Annas','Nicodemus','Gamaliel','Caiaphas'],3],
+['In which book is the verse “For God so loved the world...” found?',['Matthew 3:16','Romans 3:16','John 3:16','1 John 3:16'],2],
+['Who was the first martyr of the early church?',['Paul','Stephen','Peter','James'],1],
+['How many years did the Israelites wander in the wilderness?',['70 years','30 years','50 years','40 years'],3],
+['What was the name of Abraham’s wife before it was changed to Sarah?',['Sarai','Rebekah','Hagar','Keturah'],0],
+['Which prophet was taken up to heaven in a chariot of fire?',['Elisha','Isaiah','Elijah','Jeremiah'],2],
+// 14 additional multiple-choice questions
+['Who built the ark?',['Moses','Noah','Abraham','David'],1],
+['Who defeated Goliath?',['Saul','Jonathan','David','Solomon'],2],
+['What was the first book of the Bible?',['Exodus','Genesis','Leviticus','Psalms'],1],
+['Who was swallowed by a great fish?',['Jonah','Job','Amos','Micah'],0],
+['How many disciples did Jesus choose?',['10','11','12','14'],2],
+['Who interpreted Pharaoh’s dreams in Egypt?',['Moses','Joseph','Aaron','Daniel'],1],
+['What is the last book of the New Testament?',['Jude','Acts','Hebrews','Revelation'],3],
+['Who led the Israelites out of Egypt?',['Joshua','Moses','Aaron','Caleb'],1],
+['Who was the mother of Jesus?',['Martha','Mary','Elizabeth','Ruth'],1],
+['What did Jesus turn water into at the wedding in Cana?',['Oil','Milk','Wine','Honey'],2],
+['Who was thrown into the lions’ den?',['Daniel','David','Elijah','Isaiah'],0],
+['Which disciple walked on water towards Jesus?',['John','Thomas','Peter','Andrew'],2],
+['What was the name of the giant defeated by David?',['Goliath','Abimelech','Pharaoh','Haman'],0],
+['On which day did Jesus rise from the dead?',['First day of the week','Friday','Saturday','Monday'],0]
+];
+const typed=[
+// Remaining 7 questions from the member's supplied set (type the answer)
+['Who wrote the book of Revelation?',['John','John the Apostle','John the apostle']],
+['What was the name of the garden where Jesus prayed before His arrest?',['Garden of Gethsemane','Gethsemane']],
+['How many books are in the Protestant Bible?',['66','sixty six','sixty-six']],
+['Who was the father of John the Baptist?',['Zechariah','Zacharias']],
+['What was Paul’s name before his conversion?',['Saul','Saul of Tarsus']],
+['Which disciple doubted Jesus’ resurrection until he saw His wounds?',['Thomas','Doubting Thomas']],
+['In the parable of the Good Samaritan, who was the first person to pass by the wounded man?',['A priest','Priest','The priest'] ],
+// One additional typed-answer question
+['What was the name of the first man God created?',['Adam']]
+];
+function startQuiz(){if(current.attempted||db.quizResults.some(r=>r.name===current.name))return updateQuizStatus();quiz={started:Date.now(),answers:{},done:false};show('quizArea');el('startQuizBtn').disabled=true;renderQuestions();saveQuizDraft();runTimer();window.scrollTo({top:el('quizArea').offsetTop,behavior:'smooth'})}
+function renderQuestions(){let html='';mc.forEach((q,i)=>{html+=`<div class="q"><p>${i+1}. ${esc(q[0])}</p>${q[1].map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}" onchange="setAnswer(${i},${j})"> ${String.fromCharCode(65+j)}) ${esc(o)}</label>`).join('')}</div>`});typed.forEach((q,i)=>{const n=22+i;html+=`<div class="q"><p>${n+1}. ${esc(q[0])}</p><input aria-label="Answer to question ${n+1}" value="" oninput="setAnswer(${n},this.value)" placeholder="Type your answer here"></div>`});el('quizQuestions').innerHTML=html}
+function setAnswer(i,v){if(!quiz||quiz.done)return;quiz.answers[i]=v;saveQuizDraft()}
+function saveQuizDraft(){if(quiz&&!quiz.done){localStorage.setItem('yaotl_quiz_'+current.name,JSON.stringify(quiz))}}
+function runTimer(){if(timer)clearInterval(timer);timer=setInterval(()=>{const left=Math.max(0,600-Math.floor((Date.now()-quiz.started)/1000));el('timeLeft').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=0)submitQuiz(true)},250)}
+function normalize(s){return String(s??'').toLowerCase().trim().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ')}
+function submitQuiz(auto){if(!quiz||quiz.done)return;quiz.done=true;if(timer)clearInterval(timer);let correct=0;mc.forEach((q,i)=>{if(Number(quiz.answers[i])===q[2])correct++});typed.forEach((q,i)=>{const a=normalize(quiz.answers[22+i]);if(q[1].some(x=>normalize(x)===a))correct++});const total=30,wrong=total-correct,percent=Math.round(correct/total*100);const result={name:current.name,total,correct,wrong,score:correct,percentage:percent,submitted:new Date().toLocaleString(),automatic:!!auto};current.attempted=true;current.result=result;const member=db.members.find(m=>m.name===current.name);if(member){member.attempted=true;member.result=result}db.quizResults.push(result);save();localStorage.removeItem('yaotl_quiz_'+current.name);hide('quizArea');el('quizStatus').innerHTML='<p class="notice">Quiz submitted'+(auto?' automatically.':' successfully.')+'</p>';el('myResult').innerHTML=resultHTML(result);el('startQuizBtn').disabled=true;}
+function resultHTML(r){return `<div class="result"><h3>Your quiz result</h3><p>Total questions: <b>${r.total}</b></p><p>Correct answers: <b>${r.correct}</b></p><p>Wrong answers: <b>${r.wrong}</b></p><p>Score: <b>${r.score}/${r.total}</b></p><p>Percentage: <b>${r.percentage}%</b></p><p class="small muted">Submitted: ${esc(r.submitted)} ${r.automatic?'(automatic submission)':''}</p></div>`}
+window.addEventListener('beforeunload',()=>{if(quiz&&!quiz.done){quiz.done=true;let c=0;mc.forEach((q,i)=>{if(Number(quiz.answers[i])===q[2])c++});typed.forEach((q,i)=>{if(q[1].some(x=>normalize(x)===normalize(quiz.answers[22+i])))c++});const r={name:current.name,total:30,correct:c,wrong:30-c,score:c,percentage:Math.round(c/30*100),submitted:new Date().toLocaleString(),automatic:true};const m=db.members.find(x=>x.name===current.name);if(m&&!m.attempted){m.attempted=true;m.result=r;db.quizResults.push(r);save()}}});
+function saveNotice(){db.notice=el('noticeEdit').value;save();renderMember();alert('Announcement saved.')}
+function saveSongLimit(){const n=Number(el('songLimitEdit').value);if(!Number.isInteger(n)||n<10||n>600)return alert('Enter a duration between 10 and 600 seconds.');db.songLimit=n;save();renderAdmin();alert('Song duration updated.')}
+function addProgram(){const s=el('programInput').value.trim();if(!s)return;db.programs.push(s);save();renderAdmin();el('programInput').value=''}
+function publishResult(){const s=el('publishInput').value.trim();if(!s)return;db.published.unshift(s);save();renderAdmin();el('publishInput').value=''}
+function sendMessage(){const s=el('memberMessage').value.trim();if(!s)return;db.messages.unshift({name:current.name,text:s,date:new Date().toLocaleString()});save();el('memberMessage').value='';el('messageMsg').textContent='Message sent to administration.'}
+async function toggleRecording(){if(recorder&&recorder.state==='recording'){recorder.stop();el('recordBtn').textContent='Start recording';return}try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});recordChunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};recorder.onstop=()=>{recordBlob=new Blob(recordChunks,{type:recorder.mimeType||'audio/webm'});const url=URL.createObjectURL(recordBlob);el('recordPreview').src=url;show('recordPreview');stream.getTracks().forEach(t=>t.stop());el('recordStatus').textContent='Recording ready to submit.'};recorder.start();el('recordBtn').textContent='Stop recording';el('recordStatus').textContent='Recording… it will stop at the allowed duration.';setTimeout(()=>{if(recorder&&recorder.state==='recording')recorder.stop()},db.songLimit*1000)}catch(e){el('recordStatus').textContent='Microphone unavailable. You can upload an audio file instead.'}}
+function submitSong(){const file=el('songFile').files[0],title=el('songTitle').value.trim()||'Untitled performance';if(!file&&!recordBlob)return el('songMsg').textContent='Record or choose an audio file first.';const f=file||new File([recordBlob],'recording.webm',{type:recordBlob.type});if(f.size>3*1024*1024)return el('songMsg').textContent='Audio file is too large for this local prototype (maximum 3 MB).';encodeFile(f,data=>{db.songs.unshift({name:current.name,title,date:new Date().toLocaleString(),data,type:f.type});save();recordBlob=null;el('songFile').value='';el('songTitle').value='';el('songMsg').textContent='Your singing has been submitted.'})}
+function renderAdmin(){el('noticeEdit').value=db.notice;el('songLimitEdit').value=db.songLimit;el('adminList').innerHTML=db.admins.map(a=>`<div class="item">${esc(a.name)}</div>`).join('');el('adminPrograms').innerHTML=db.programs.map((p,i)=>`<div class="item">${esc(p)} <button class="danger" onclick="removeProgram(${i})">Delete</button></div>`).join('')||'No programmes yet.';el('adminQuizResults').innerHTML=db.quizResults.map(r=>`<div class="item"><b>${esc(r.name)}</b>: ${r.correct}/${r.total} (${r.percentage}%) · ${esc(r.submitted)}</div>`).join('')||'No quiz results yet.';el('adminSongs').innerHTML=db.songs.map(s=>`<div class="item"><b>${esc(s.name)}</b> — ${esc(s.title)}<div class="small muted">${esc(s.date)}</div><audio controls src="${s.data}"></audio></div>`).join('')||'No singing submissions yet.';el('adminMessages').innerHTML=db.messages.map(m=>`<div class="item"><b>${esc(m.name)}</b> · ${esc(m.date)}<p>${esc(m.text)}</p></div>`).join('')||'No messages yet.';el('publishedAdmin').innerHTML=db.published.map(p=>`<div class="item">${esc(p)}</div>`).join('')||'Nothing published yet.'}
+function removeProgram(i){db.programs.splice(i,1);save();renderAdmin()}
+function exportBackup(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='young-amries-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script></body></html>
