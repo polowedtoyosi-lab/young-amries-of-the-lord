@@ -5,18 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>YOUNG AMRIES OF THE LORD</title>
-
 <style>
-:root {
- --navy:#10233f;
- --gold:#e5b84b;
- --paper:#f4f6fa;
- --ink:#182235;
- --muted:#687386;
- --line:#dce2eb;
- --red:#b42318;
- --green:#16804a;
-}
+:root{--navy:#10233f;--gold:#e5b84b;--paper:#f4f6fa;--ink:#182235;--muted:#687386;--line:#dce2eb;--red:#b42318;--green:#16804a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,Arial}
 header{background:linear-gradient(120deg,#10233f,#1c3b63);color:white;padding:25px 15px;text-align:center;border-bottom:4px solid var(--gold)}
@@ -49,55 +39,46 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .dangertext{color:var(--red);font-weight:700}
 audio{width:100%;margin:8px 0}
 footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+.profile{display:flex;align-items:center;gap:14px;margin:12px 0}
+.profile img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+.codebox{border:2px solid var(--gold);background:#fffaf0;padding:15px;border-radius:12px;margin:12px 0}
+.codebox h3{margin-bottom:5px}
 </style>
 </head>
-
 <body>
-
 <header>
 <h1>YOUNG AMRIES OF THE LORD</h1>
 <p>Growing in faith, knowledge and service</p>
 </header>
 
 <main class="wrap">
-
-<!-- REGISTRATION AND LOGIN -->
 <section id="auth" class="panel">
 <h2>Welcome</h2>
 <p class="muted">Register to join or sign in to your account.</p>
-
 <div class="grid">
 <div>
 <h3>Member Registration</h3>
 <label>Full name</label>
 <input id="regName" autocomplete="name" placeholder="Enter your full name">
-
 <label>Password</label>
 <input id="regPass" type="password" autocomplete="new-password" placeholder="Create a password">
-
 <label>Profile picture (optional)</label>
 <input id="regPic" type="file" accept="image/*">
-
 <button id="registerBtn" onclick="registerMember()">Register and continue</button>
 </div>
-
 <div>
 <h3>Member Login</h3>
 <label>Name</label>
 <input id="loginName" placeholder="Your registered name">
-
 <label>Password</label>
 <input id="loginPass" type="password" placeholder="Your password">
-
 <button onclick="memberLogin()">Member Login</button>
-
 <hr>
 <h3>Administration</h3>
 <p class="small muted">First-time setup creates the first administrator. Maximum seven administrators.</p>
 <button class="secondary" onclick="showAdminLogin()">Admin Setup / Login</button>
 </div>
 </div>
-
 <div id="adminAuth" class="hidden">
 <hr>
 <h3 id="adminAuthTitle">Admin Setup</h3>
@@ -109,27 +90,34 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
 <button class="secondary" onclick="hideAdminLogin()">Cancel</button>
 <p id="adminAuthNote" class="small muted"></p>
 </div>
-
 <p id="authMsg" role="status"></p>
 </section>
 
-<!-- MEMBER DASHBOARD -->
 <section id="memberArea" class="hidden">
-
 <div class="panel">
 <div class="row">
+<div>
+<div class="profile">
+<img id="memberPic" class="hidden" alt="Member profile picture">
 <div>
 <h2 id="welcomeName">Member Area</h2>
 <p class="muted">Your member dashboard</p>
 </div>
-<div style="text-align:right">
-<button class="secondary" onclick="logout()">Log out</button>
 </div>
 </div>
-<div class="notice">
-<b>Message from administration</b>
-<div id="memberNotice">Welcome!</div>
+<div style="text-align:right"><button class="secondary" onclick="logout()">Log out</button></div>
 </div>
+<div class="notice"><b>Message from administration</b><div id="memberNotice">Welcome!</div></div>
+</div>
+
+<div id="codePanel" class="panel codebox hidden">
+<h3 id="codeHeading">Activity Access Code</h3>
+<p id="codeDescription">Enter your access code to continue.</p>
+<label>Access code</label>
+<input id="activityCodeInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter access code">
+<p id="codeError" class="dangertext small"></p>
+<button onclick="confirmActivityCode()">Continue</button>
+<button class="secondary" onclick="cancelActivityCode()">Cancel</button>
 </div>
 
 <div class="panel">
@@ -137,13 +125,11 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
 <div id="memberPrograms">No programmes posted yet.</div>
 </div>
 
-<!-- BIBLE QUIZ -->
 <div class="panel">
 <h2>Bible Quiz</h2>
-<p>30 questions · 10 minutes overall · One attempt only.</p>
+<p>30 questions · 10 minutes overall · Maximum two attempts.</p>
 <div id="quizStatus"></div>
 <button id="startQuizBtn" onclick="startQuiz()">Start Bible Quiz</button>
-
 <div id="quizArea" class="hidden">
 <div class="timer">Time remaining: <span id="timeLeft">10:00</span></div>
 <div id="quizQuestions"></div>
@@ -152,23 +138,19 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
 <div id="myResult"></div>
 </div>
 
-<!-- SINGING COMPETITION -->
 <div class="panel">
 <h2>Singing Competition</h2>
 <p>Maximum performance duration: <b id="songLimitLabel">120</b> seconds.</p>
-
+<div id="songStatus" class="notice"></div>
 <label>Record your singing</label>
 <button id="recordBtn" onclick="toggleRecording()">Start Recording</button>
 <span id="recordStatus" class="muted small"></span>
-<audio id="recordPreview" controls class="hidden"></audio>
-
+<audio id="recordPreview" controls playsinline class="hidden"></audio>
 <label>Or upload an audio recording</label>
 <input id="songFile" type="file" accept="audio/*">
-
 <label>Performance title</label>
 <input id="songTitle" placeholder="Enter song title">
-
-<button onclick="submitSong()">Submit Singing</button>
+<button id="submitSongBtn" onclick="submitSong()">Submit Singing</button>
 <p id="songMsg" class="small"></p>
 </div>
 
@@ -183,21 +165,13 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
 <h2>Published Results</h2>
 <div id="publicResults">No results published yet.</div>
 </div>
-
 </section>
 
-<!-- ADMIN DASHBOARD -->
 <section id="adminArea" class="hidden">
-
 <div class="panel">
 <div class="row">
-<div>
-<h2>Administration Dashboard</h2>
-<p id="adminWelcome" class="muted"></p>
-</div>
-<div style="text-align:right">
-<button class="secondary" onclick="logout()">Log out</button>
-</div>
+<div><h2>Administration Dashboard</h2><p id="adminWelcome" class="muted"></p></div>
+<div style="text-align:right"><button class="secondary" onclick="logout()">Log out</button></div>
 </div>
 <p class="notice">This prototype stores information in this browser only. It does not provide secure shared accounts across devices.</p>
 </div>
@@ -211,6 +185,19 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
 <input id="newAdminPass" type="password">
 <button onclick="addAdmin()">Add Admin</button>
 <p class="small muted">Secure face or fingerprint login requires a backend and WebAuthn authentication service.</p>
+</div>
+
+<div class="panel">
+<h3>Activity Access Codes</h3>
+<p class="muted small">Set the codes members must enter before participating.</p>
+<label>First Bible Quiz code</label>
+<input id="quizCodeEdit" type="text" inputmode="numeric">
+<label>First Singing Competition code</label>
+<input id="songCodeEdit" type="text" inputmode="numeric">
+<label>Second Attempt Code</label>
+<input id="repeatCodeEdit" type="text" inputmode="numeric">
+<button onclick="saveAccessCodes()">Save Access Codes</button>
+<p class="small muted">The second-attempt code allows a member to participate a second time in either activity.</p>
 </div>
 
 <div class="panel">
@@ -260,99 +247,63 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
 <h3>Backup</h3>
 <button class="secondary" onclick="exportBackup()">Download Browser Data Backup</button>
 </div>
-
 </section>
 </main>
-
 <footer>YOUNG AMRIES OF THE LORD</footer>
 
 <script>
 "use strict";
 
-const KEY = "yaotl_v4";
-
-const initial = {
- members:[],
- admins:[],
- notice:"Welcome to YOUNG AMRIES OF THE LORD!",
- songLimit:120,
- programs:[],
- quizResults:[],
- songs:[],
- messages:[],
- published:[]
+const KEY="yaotl_v4";
+const initial={
+ members:[],admins:[],notice:"Welcome to YOUNG AMRIES OF THE LORD!",
+ songLimit:120,programs:[],quizResults:[],songs:[],messages:[],published:[],
+ accessCodes:{quiz:"9456",song:"3620",repeat:"1763"}
 };
 
-let db=loadDB();
-let current=null;
-let role=null;
-let quiz=null;
-let timer=null;
-let recorder=null;
-let recordChunks=[];
-let recordBlob=null;
+let db=loadDB(),current=null,role=null,quiz=null,timer=null;
+let recorder=null,recordChunks=[],recordBlob=null;
+let pendingActivity=null,pendingCallback=null;
 
 function loadDB(){
  try{
   const saved=JSON.parse(localStorage.getItem(KEY)||"{}");
-  return {
-   ...initial,
-   ...saved,
-   members:Array.isArray(saved.members)?saved.members:[],
-   admins:Array.isArray(saved.admins)?saved.admins:[],
-   programs:Array.isArray(saved.programs)?saved.programs:[],
-   quizResults:Array.isArray(saved.quizResults)?saved.quizResults:[],
-   songs:Array.isArray(saved.songs)?saved.songs:[],
-   messages:Array.isArray(saved.messages)?saved.messages:[],
-   published:Array.isArray(saved.published)?saved.published:[]
-  };
- }catch(e){
-  return JSON.parse(JSON.stringify(initial));
- }
+  const data={...initial,...saved};
+  data.accessCodes={...initial.accessCodes,...(saved.accessCodes||{})};
+  ["members","admins","programs","quizResults","songs","messages","published"].forEach(k=>{
+   if(!Array.isArray(data[k]))data[k]=[];
+  });
+  data.members.forEach(m=>{
+   if(!Number.isInteger(m.quizAttempts))m.quizAttempts=m.attempted?1:0;
+   if(!Number.isInteger(m.songAttempts))m.songAttempts=0;
+  });
+  return data;
+ }catch(e){return JSON.parse(JSON.stringify(initial));}
 }
 
 function el(id){return document.getElementById(id)}
 function msg(text){el("authMsg").textContent=text}
 function show(id){el(id).classList.remove("hidden")}
 function hide(id){el(id).classList.add("hidden")}
-
 function save(){
- try{
-  localStorage.setItem(KEY,JSON.stringify(db));
-  return true;
- }catch(e){
-  msg("Browser storage is full. Try a smaller picture or audio file.");
-  return false;
- }
+ try{localStorage.setItem(KEY,JSON.stringify(db));return true;}
+ catch(e){msg("Browser storage is full. Try a smaller picture or audio file.");return false;}
 }
-
 function esc(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-/* PROFILE PICTURE COMPRESSION */
+/* PROFILE PICTURE */
 function compressPicture(file,callback){
  const reader=new FileReader();
  reader.onload=function(){
   const image=new Image();
   image.onload=function(){
-   const canvas=document.createElement("canvas");
-   const max=300;
-   let width=image.width;
-   let height=image.height;
-
-   if(width>height&&width>max){
-    height=Math.round(height*max/width);
-    width=max;
-   }else if(height>max){
-    width=Math.round(width*max/height);
-    height=max;
-   }
-
-   canvas.width=width;
-   canvas.height=height;
+   const canvas=document.createElement("canvas"),max=300;
+   let width=image.width,height=image.height;
+   if(width>height&&width>max){height=Math.round(height*max/width);width=max;}
+   else if(height>max){width=Math.round(width*max/height);height=max;}
+   canvas.width=width;canvas.height=height;
    canvas.getContext("2d").drawImage(image,0,0,width,height);
    callback(canvas.toDataURL("image/jpeg",0.65));
   };
@@ -363,242 +314,125 @@ function compressPicture(file,callback){
  reader.readAsDataURL(file);
 }
 
-/* MEMBER REGISTRATION */
+/* REGISTRATION */
 function registerMember(){
  const button=el("registerBtn");
  const name=el("regName").value.trim().replace(/\s+/g," ");
- const pass=el("regPass").value;
- const file=el("regPic").files[0];
-
- if(!name||!pass){
-  msg("Please enter your full name and password.");
-  return;
- }
- if(pass.length<4){
-  msg("Your password must contain at least 4 characters.");
-  return;
- }
- if(db.members.some(m=>m.name.toLowerCase()===name.toLowerCase())){
-  msg("This name is already registered. Please log in instead.");
-  return;
- }
- if(file&&!file.type.startsWith("image/")){
-  msg("Please select a valid image.");
-  return;
- }
- if(file&&file.size>5*1024*1024){
-  msg("Please select a picture smaller than 5 MB.");
-  return;
- }
-
- button.disabled=true;
- button.textContent="Creating account...";
-
+ const pass=el("regPass").value,file=el("regPic").files[0];
+ if(!name||!pass){msg("Please enter your full name and password.");return;}
+ if(pass.length<4){msg("Your password must contain at least 4 characters.");return;}
+ if(db.members.some(m=>m.name.toLowerCase()===name.toLowerCase())){msg("This name is already registered. Please log in instead.");return;}
+ if(file&&!file.type.startsWith("image/")){msg("Please select a valid image.");return;}
+ if(file&&file.size>5*1024*1024){msg("Please select a picture smaller than 5 MB.");return;}
+ button.disabled=true;button.textContent="Creating account...";
  function finish(pic){
-  const member={
-   id:Date.now()+"_"+Math.random().toString(36).slice(2),
-   name,
-   pass,
-   pic:pic||"",
-   attempted:false,
-   result:null
-  };
-
+  const member={id:Date.now()+"_"+Math.random().toString(36).slice(2),name,pass,pic:pic||"",attempted:false,result:null,quizAttempts:0,songAttempts:0};
   db.members.push(member);
-  if(!save()){
-   db.members.pop();
-   button.disabled=false;
-   button.textContent="Register and continue";
-   return;
-  }
-
-  current=member;
-  role="member";
-  el("regName").value="";
-  el("regPass").value="";
-  el("regPic").value="";
-  button.disabled=false;
-  button.textContent="Register and continue";
-  msg("Registration successful!");
-  openDashboard();
+  if(!save()){db.members.pop();button.disabled=false;button.textContent="Register and continue";return;}
+  current=member;role="member";
+  el("regName").value="";el("regPass").value="";el("regPic").value="";
+  button.disabled=false;button.textContent="Register and continue";
+  msg("Registration successful!");openDashboard();
  }
-
- if(file)compressPicture(file,finish);
- else finish("");
+ if(file)compressPicture(file,finish);else finish("");
 }
 
 /* MEMBER LOGIN */
 function memberLogin(){
- const name=el("loginName").value.trim();
- const pass=el("loginPass").value;
-
- if(!name||!pass){
-  msg("Enter your member name and password.");
-  return;
- }
-
- const member=db.members.find(m=>
-  m.name.toLowerCase()===name.toLowerCase()&&m.pass===pass
- );
-
- if(!member){
-  msg("Login failed. Check your name and password.");
-  return;
- }
-
- current=member;
- role="member";
- el("loginPass").value="";
- msg("Login successful.");
- openDashboard();
+ const name=el("loginName").value.trim(),pass=el("loginPass").value;
+ if(!name||!pass){msg("Enter your member name and password.");return;}
+ const member=db.members.find(m=>m.name.toLowerCase()===name.toLowerCase()&&m.pass===pass);
+ if(!member){msg("Login failed. Check your name and password.");return;}
+ if(!Number.isInteger(member.quizAttempts))member.quizAttempts=member.attempted?1:0;
+ if(!Number.isInteger(member.songAttempts))member.songAttempts=0;
+ current=member;role="member";el("loginPass").value="";msg("Login successful.");openDashboard();
 }
 
 /* ADMIN LOGIN */
 function showAdminLogin(){
  show("adminAuth");
- el("adminAuthTitle").textContent=
-  db.admins.length?"Admin Login":"First Admin Setup";
- el("adminAuthNote").textContent=
-  db.admins.length
-  ?"Enter your administrator name and password."
-  :"Create the first administrator account.";
- el("adminName").value="";
- el("adminPass").value="";
- msg("");
+ el("adminAuthTitle").textContent=db.admins.length?"Admin Login":"First Admin Setup";
+ el("adminAuthNote").textContent=db.admins.length?"Enter your administrator name and password.":"Create the first administrator account.";
+ el("adminName").value="";el("adminPass").value="";msg("");
 }
-
 function hideAdminLogin(){hide("adminAuth")}
-
 function adminAuthAction(){
- const name=el("adminName").value.trim();
- const pass=el("adminPass").value;
-
- if(!name||pass.length<6){
-  msg("Enter an admin name and a password of at least 6 characters.");
-  return;
- }
-
+ const name=el("adminName").value.trim(),pass=el("adminPass").value;
+ if(!name||pass.length<6){msg("Enter an admin name and a password of at least 6 characters.");return;}
  if(!db.admins.length){
-  const first={name,pass};
-  db.admins.push(first);
-  if(!save()){
-   db.admins.pop();
-   return;
-  }
-  current=first;
-  role="admin";
-  el("adminPass").value="";
-  msg("First administrator created successfully.");
-  openDashboard();
-  return;
+  const first={name,pass};db.admins.push(first);
+  if(!save()){db.admins.pop();return;}
+  current=first;role="admin";el("adminPass").value="";msg("First administrator created successfully.");openDashboard();return;
  }
-
- const admin=db.admins.find(a=>
-  a.name.toLowerCase()===name.toLowerCase()&&a.pass===pass
- );
-
- if(!admin){
-  msg("Admin login failed. Check your details.");
-  return;
- }
-
- current=admin;
- role="admin";
- el("adminPass").value="";
- msg("Admin login successful.");
- openDashboard();
+ const admin=db.admins.find(a=>a.name.toLowerCase()===name.toLowerCase()&&a.pass===pass);
+ if(!admin){msg("Admin login failed. Check your details.");return;}
+ current=admin;role="admin";el("adminPass").value="";msg("Admin login successful.");openDashboard();
 }
-
 function addAdmin(){
- const name=el("newAdminName").value.trim();
- const pass=el("newAdminPass").value;
-
- if(db.admins.length>=7){
-  alert("Maximum of seven administrators reached.");
-  return;
- }
- if(!name||pass.length<6){
-  alert("Enter a name and password of at least 6 characters.");
-  return;
- }
- if(db.admins.some(a=>a.name.toLowerCase()===name.toLowerCase())){
-  alert("Admin name already exists.");
-  return;
- }
-
+ const name=el("newAdminName").value.trim(),pass=el("newAdminPass").value;
+ if(db.admins.length>=7){alert("Maximum of seven administrators reached.");return;}
+ if(!name||pass.length<6){alert("Enter a name and password of at least 6 characters.");return;}
+ if(db.admins.some(a=>a.name.toLowerCase()===name.toLowerCase())){alert("Admin name already exists.");return;}
  db.admins.push({name,pass});
- if(!save()){
-  db.admins.pop();
-  return;
- }
- el("newAdminName").value="";
- el("newAdminPass").value="";
- renderAdmin();
- alert("New administrator added.");
+ if(!save()){db.admins.pop();return;}
+ el("newAdminName").value="";el("newAdminPass").value="";renderAdmin();alert("New administrator added.");
 }
 
 /* DASHBOARDS */
 function openDashboard(){
  hide("auth");
  if(role==="member"){
-  show("memberArea");
-  hide("adminArea");
+  show("memberArea");hide("adminArea");
   el("welcomeName").textContent="Welcome, "+current.name;
   renderMember();
  }else{
-  show("adminArea");
-  hide("memberArea");
-  el("adminWelcome").textContent="Signed in as "+current.name;
-  renderAdmin();
+  show("adminArea");hide("memberArea");
+  el("adminWelcome").textContent="Signed in as "+current.name;renderAdmin();
  }
 }
-
 function logout(){
  if(quiz&&!quiz.done)submitQuiz(true);
- current=null;
- role=null;
- quiz=null;
+ cancelActivityCode();
+ current=null;role=null;quiz=null;
  if(timer)clearInterval(timer);
- hide("memberArea");
- hide("adminArea");
- show("auth");
- msg("You have logged out.");
+ hide("memberArea");hide("adminArea");show("auth");msg("You have logged out.");
 }
 
 /* MEMBER DASHBOARD */
 function renderMember(){
  el("memberNotice").textContent=db.notice;
  el("songLimitLabel").textContent=db.songLimit;
+ el("memberPrograms").innerHTML=db.programs.length?db.programs.map(p=>`<div class="item">${esc(p)}</div>`).join(""):"No programmes posted yet.";
+ el("publicResults").innerHTML=db.published.length?db.published.map(p=>`<div class="item">${esc(p)}</div>`).join(""):"No results published yet.";
 
- el("memberPrograms").innerHTML=db.programs.length
-  ?db.programs.map(p=>`<div class="item">${esc(p)}</div>`).join("")
-  :"No programmes posted yet.";
-
- el("publicResults").innerHTML=db.published.length
-  ?db.published.map(p=>`<div class="item">${esc(p)}</div>`).join("")
-  :"No results published yet.";
-
- updateQuizStatus();
-}
-
-function updateQuizStatus(){
- const result=db.quizResults.find(r=>r.memberId===current.id);
-
- if(current.attempted||result){
-  el("quizStatus").innerHTML=
-   '<p class="notice">You have used your one quiz attempt.</p>';
-  el("startQuizBtn").disabled=true;
-  el("myResult").innerHTML=result
-   ?resultHTML(result)
-   :"Your quiz has already been submitted.";
+ const picture=el("memberPic");
+ if(current.pic){
+  picture.src=current.pic;
+  show("memberPic");
  }else{
-  el("quizStatus").textContent="You have not taken the quiz yet.";
-  el("startQuizBtn").disabled=false;
-  el("myResult").innerHTML="";
+  picture.removeAttribute("src");
+  hide("memberPic");
  }
+ updateQuizStatus();updateSongStatus();
+}
+function updateQuizStatus(){
+ const attempts=current.quizAttempts||0;
+ const results=db.quizResults.filter(r=>r.memberId===current.id);
+ el("quizStatus").innerHTML=`<p class="notice">Attempts used: ${attempts} of 2.</p>`;
+ el("startQuizBtn").disabled=attempts>=2;
+ if(attempts>=2)el("quizStatus").innerHTML+='<p>You have used both quiz attempts.</p>';
+ el("myResult").innerHTML=results.length?results.map(resultHTML).join(""):"";
+}
+function updateSongStatus(){
+ const attempts=current.songAttempts||0;
+ el("songStatus").textContent=`Singing submissions used: ${attempts} of 2.`;
+ const disabled=attempts>=2;
+ ["recordBtn","songFile","submitSongBtn"].forEach(id=>el(id).disabled=disabled);
+ el("songTitle").disabled=disabled;
+ if(disabled)el("songMsg").textContent="You have used both singing submissions.";
 }
 
-/* 22 MULTIPLE-CHOICE QUESTIONS */
+/* BIBLE QUIZ QUESTIONS */
 const mc=[
 ["How old was Joseph when his brothers sold him into slavery?",["20 years","30 years","17 years","40 years"],2],
 ["Which king asked for the head of John the Baptist on a platter?",["King Herod","King Saul","King Pharaoh","King Nebuchadnezzar"],0],
@@ -623,8 +457,6 @@ const mc=[
 ["On which island was Paul shipwrecked?",["Crete","Patmos","Cyprus","Malta"],3],
 ["Which two people are recorded in Scripture as being taken by God without an ordinary recorded death?",["Enoch and Elijah","Moses and Elijah","Elijah and Elisha","Enoch and Moses"],0]
 ];
-
-/* 8 TYPED-ANSWER QUESTIONS */
 const typed=[
 ["Which man in the Bible had 30 sons who rode on 30 donkeys and ruled over 30 towns?",["Jair","Jair the Gileadite"]],
 ["Which king of Judah was struck with leprosy after attempting to burn incense in the temple?",["Uzziah","King Uzziah","Azariah","King Azariah"]],
@@ -636,249 +468,167 @@ const typed=[
 ["Who was the first man God created?",["Adam"]]
 ];
 
-/* QUIZ FUNCTIONS */
-function startQuiz(){
- if(current.attempted||db.quizResults.some(r=>r.memberId===current.id)){
-  updateQuizStatus();
+/* ON-PAGE ACCESS CODE */
+function requestActivityCode(activity,callback){
+ if(!current||role!=="member")return;
+ const attempts=activity==="quiz"?(current.quizAttempts||0):(current.songAttempts||0);
+ if(attempts>=2){alert("You have already used both attempts.");return;}
+ pendingActivity=activity;
+ pendingCallback=callback;
+ const label=activity==="quiz"?"Bible Quiz":"Singing Competition";
+ el("codeHeading").textContent=label+" Access Code";
+ el("codeDescription").textContent=attempts===0?
+ "Enter the access code for your first "+label+" participation.":
+ "Enter the second-attempt code for your "+label+" participation.";
+ el("activityCodeInput").value="";
+ el("codeError").textContent="";
+ show("codePanel");
+ el("activityCodeInput").focus();
+ el("codePanel").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function confirmActivityCode(){
+ if(!pendingActivity||!pendingCallback)return;
+ const activity=pendingActivity;
+ const attempts=activity==="quiz"?(current.quizAttempts||0):(current.songAttempts||0);
+ const expected=attempts===0?db.accessCodes[activity]:db.accessCodes.repeat;
+ const entered=el("activityCodeInput").value.trim();
+ if(entered!==String(expected)){
+  el("codeError").textContent="Incorrect access code. Please check and try again.";
   return;
  }
-
- quiz={started:Date.now(),answers:{},done:false};
- show("quizArea");
- el("startQuizBtn").disabled=true;
- renderQuestions();
- runTimer();
- window.scrollTo({top:el("quizArea").offsetTop,behavior:"smooth"});
+ const callback=pendingCallback;
+ pendingActivity=null;pendingCallback=null;
+ hide("codePanel");
+ el("activityCodeInput").value="";
+ callback();
+}
+function cancelActivityCode(){
+ pendingActivity=null;pendingCallback=null;
+ hide("codePanel");
+ if(el("activityCodeInput"))el("activityCodeInput").value="";
 }
 
+/* QUIZ FUNCTIONS */
+function startQuiz(){
+ if(!current||quiz)return;
+ if((current.quizAttempts||0)>=2){alert("You have already used both quiz attempts.");return;}
+ requestActivityCode("quiz",function(){
+  if(!current||role!=="member")return;
+  quiz={started:Date.now(),answers:{},done:false};
+  show("quizArea");el("startQuizBtn").disabled=true;
+  renderQuestions();runTimer();
+  window.scrollTo({top:el("quizArea").offsetTop,behavior:"smooth"});
+ });
+}
 function renderQuestions(){
  let html="";
-
  mc.forEach((q,i)=>{
-  html+=`
-  <div class="q">
-   <p>${i+1}. ${esc(q[0])}</p>
-   ${q[1].map((option,j)=>`
-    <label class="option">
-     <input type="radio" name="q${i}" value="${j}" onchange="setAnswer(${i},${j})">
-     ${String.fromCharCode(65+j)}) ${esc(option)}
-    </label>
-   `).join("")}
-  </div>`;
+  html+=`<div class="q"><p>${i+1}. ${esc(q[0])}</p>${q[1].map((option,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}" onchange="setAnswer(${i},${j})">${String.fromCharCode(65+j)}) ${esc(option)}</label>`).join("")}</div>`;
  });
-
  typed.forEach((q,i)=>{
   const number=22+i;
-  html+=`
-  <div class="q">
-   <p>${number+1}. ${esc(q[0])}</p>
-   <input type="text"
-    aria-label="Answer to question ${number+1}"
-    oninput="setAnswer(${number},this.value)"
-    placeholder="Type your answer here">
-  </div>`;
+  html+=`<div class="q"><p>${number+1}. ${esc(q[0])}</p><input type="text" aria-label="Answer to question ${number+1}" oninput="setAnswer(${number},this.value)" placeholder="Type your answer here"></div>`;
  });
-
  el("quizQuestions").innerHTML=html;
 }
-
 function setAnswer(number,value){
  if(!quiz||quiz.done)return;
  quiz.answers[number]=value;
- saveQuizDraft();
 }
-
-function saveQuizDraft(){
- if(!quiz||quiz.done||!current)return;
- try{
-  localStorage.setItem("yaotl_quiz_"+current.id,JSON.stringify(quiz));
- }catch(e){}
-}
-
 function runTimer(){
  if(timer)clearInterval(timer);
-
  timer=setInterval(()=>{
-  if(!quiz||quiz.done){
-   clearInterval(timer);
-   return;
-  }
-
+  if(!quiz||quiz.done){clearInterval(timer);return;}
   const remaining=Math.max(0,600-Math.floor((Date.now()-quiz.started)/1000));
-
-  el("timeLeft").textContent=
-   Math.floor(remaining/60)+":"+
-   String(remaining%60).padStart(2,"0");
-
+  el("timeLeft").textContent=Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0");
   if(remaining<=0)submitQuiz(true);
  },250);
 }
-
 function normalize(value){
- return String(value??"")
-  .toLowerCase()
-  .trim()
-  .replace(/[^a-z0-9 ]/g,"")
-  .replace(/\s+/g," ");
+ return String(value??"").toLowerCase().trim().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ");
 }
-
 function submitQuiz(automatic){
  if(!quiz||quiz.done)return;
-
- quiz.done=true;
- if(timer)clearInterval(timer);
-
+ quiz.done=true;if(timer)clearInterval(timer);
  let correct=0;
-
- mc.forEach((q,i)=>{
-  if(Number(quiz.answers[i])===q[2])correct++;
- });
-
+ mc.forEach((q,i)=>{if(Number(quiz.answers[i])===q[2])correct++;});
  typed.forEach((q,i)=>{
   const answer=normalize(quiz.answers[22+i]);
   if(q[1].some(a=>normalize(a)===answer))correct++;
  });
-
+ const attempt=(current.quizAttempts||0)+1;
  const result={
-  memberId:current.id,
-  name:current.name,
-  total:30,
-  correct,
-  wrong:30-correct,
-  score:correct,
-  percentage:Math.round(correct/30*100),
-  submitted:new Date().toLocaleString(),
-  automatic:!!automatic
+  memberId:current.id,name:current.name,attempt,total:30,correct,
+  wrong:30-correct,score:correct,percentage:Math.round(correct/30*100),
+  submitted:new Date().toLocaleString(),automatic:!!automatic
  };
-
- current.attempted=true;
- current.result=result;
-
+ current.quizAttempts=attempt;current.attempted=true;current.result=result;
  const member=db.members.find(m=>m.id===current.id);
- if(member){
-  member.attempted=true;
-  member.result=result;
- }
-
- if(!db.quizResults.some(r=>r.memberId===current.id)){
-  db.quizResults.push(result);
- }
-
+ if(member){member.quizAttempts=attempt;member.attempted=true;member.result=result;}
+ db.quizResults.push(result);
  save();
-
- try{
-  localStorage.removeItem("yaotl_quiz_"+current.id);
- }catch(e){}
-
  hide("quizArea");
- el("quizStatus").innerHTML=
-  '<p class="notice">Quiz submitted'+
-  (automatic?" automatically.":" successfully.")+
-  '</p>';
-
- el("myResult").innerHTML=resultHTML(result);
- el("startQuizBtn").disabled=true;
+ el("quizStatus").innerHTML='<p class="notice">Quiz submitted'+(automatic?" automatically.":" successfully.")+'</p>';
+ updateQuizStatus();
  window.scrollTo({top:el("myResult").offsetTop,behavior:"smooth"});
+ quiz=null;
 }
-
 function resultHTML(r){
- return `
- <div class="result">
-  <h3>Your Quiz Result</h3>
-  <p>Total questions: <b>${r.total}</b></p>
-  <p>Correct answers: <b>${r.correct}</b></p>
-  <p>Wrong answers: <b>${r.wrong}</b></p>
-  <p>Score: <b>${r.score}/${r.total}</b></p>
-  <p>Percentage: <b>${r.percentage}%</b></p>
-  <p class="small muted">Submitted: ${esc(r.submitted)}</p>
-  ${r.automatic?"<p>Automatically submitted.</p>":""}
- </div>`;
+ return `<div class="result"><h3>Your Quiz Result — Attempt ${r.attempt||1}</h3>
+ <p>Total questions: <b>${r.total}</b></p><p>Correct answers: <b>${r.correct}</b></p>
+ <p>Wrong answers: <b>${r.wrong}</b></p><p>Score: <b>${r.score}/${r.total}</b></p>
+ <p>Percentage: <b>${r.percentage}%</b></p>
+ <p class="small muted">Submitted: ${esc(r.submitted)}</p>
+ ${r.automatic?"<p>Automatically submitted.</p>":""}</div>`;
 }
-
-/* AUTOMATIC SUBMISSION ON PAGE EXIT
-   Browser shutdown submission is best-effort. */
 window.addEventListener("beforeunload",()=>{
- if(quiz&&!quiz.done&&role==="member"){
-  submitQuiz(true);
- }
+ if(quiz&&!quiz.done)submitQuiz(true);
 });
 
-/* ADMIN FUNCTIONS */
-function saveNotice(){
- db.notice=el("noticeEdit").value;
+/* ADMIN SETTINGS */
+function saveAccessCodes(){
+ const quizCode=el("quizCodeEdit").value.trim();
+ const songCode=el("songCodeEdit").value.trim();
+ const repeatCode=el("repeatCodeEdit").value.trim();
+ if(!quizCode||!songCode||!repeatCode){alert("Please enter all three access codes.");return;}
+ db.accessCodes={quiz:quizCode,song:songCode,repeat:repeatCode};
  if(!save())return;
- renderMember();
- alert("Announcement saved.");
+ alert("All access codes have been updated.");
 }
-
+function saveNotice(){
+ db.notice=el("noticeEdit").value;if(!save())return;renderMember();alert("Announcement saved.");
+}
 function saveSongLimit(){
  const number=Number(el("songLimitEdit").value);
- if(!Number.isInteger(number)||number<10||number>600){
-  alert("Enter a duration between 10 and 600 seconds.");
-  return;
- }
- db.songLimit=number;
- if(!save())return;
- renderAdmin();
- alert("Song duration updated.");
+ if(!Number.isInteger(number)||number<10||number>600){alert("Enter a duration between 10 and 600 seconds.");return;}
+ db.songLimit=number;if(!save())return;renderAdmin();alert("Song duration updated.");
 }
-
 function addProgram(){
- const text=el("programInput").value.trim();
- if(!text)return;
- db.programs.push(text);
- if(!save())return;
- el("programInput").value="";
- renderAdmin();
+ const text=el("programInput").value.trim();if(!text)return;
+ db.programs.push(text);if(!save())return;el("programInput").value="";renderAdmin();
 }
-
 function publishResult(){
- const text=el("publishInput").value.trim();
- if(!text)return;
- db.published.unshift(text);
- if(!save())return;
- el("publishInput").value="";
- renderAdmin();
+ const text=el("publishInput").value.trim();if(!text)return;
+ db.published.unshift(text);if(!save())return;el("publishInput").value="";renderAdmin();
 }
-
 function sendMessage(){
- const text=el("memberMessage").value.trim();
- if(!text)return;
-
- db.messages.unshift({
-  memberId:current.id,
-  name:current.name,
-  text,
-  date:new Date().toLocaleString()
- });
-
- if(!save())return;
- el("memberMessage").value="";
- el("messageMsg").textContent="Message sent to administration.";
+ const text=el("memberMessage").value.trim();if(!text)return;
+ db.messages.unshift({memberId:current.id,name:current.name,text,date:new Date().toLocaleString()});
+ if(!save())return;el("memberMessage").value="";el("messageMsg").textContent="Message sent to administration.";
 }
 
-/* SINGING RECORDING */
+/* SINGING */
 async function toggleRecording(){
  if(recorder&&recorder.state==="recording"){
-  recorder.stop();
-  el("recordBtn").textContent="Start Recording";
-  return;
+  recorder.stop();el("recordBtn").textContent="Start Recording";return;
  }
-
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-  el("recordStatus").textContent="Recording unavailable. Upload an audio file instead.";
-  return;
+  el("recordStatus").textContent="Recording unavailable. Upload an audio file instead.";return;
  }
-
  try{
   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-  recordChunks=[];
-  recorder=new MediaRecorder(stream);
-
-  recorder.ondataavailable=function(event){
-   if(event.data.size)recordChunks.push(event.data);
-  };
-
+  recordChunks=[];recorder=new MediaRecorder(stream);
+  recorder.ondataavailable=function(event){if(event.data.size)recordChunks.push(event.data);};
   recorder.onstop=function(){
    recordBlob=new Blob(recordChunks,{type:recorder.mimeType||"audio/webm"});
    el("recordPreview").src=URL.createObjectURL(recordBlob);
@@ -886,132 +636,98 @@ async function toggleRecording(){
    stream.getTracks().forEach(track=>track.stop());
    el("recordStatus").textContent="Recording ready to submit.";
   };
-
   recorder.start();
   el("recordBtn").textContent="Stop Recording";
   el("recordStatus").textContent="Recording...";
-
   setTimeout(()=>{
    if(recorder&&recorder.state==="recording"){
-    recorder.stop();
-    el("recordBtn").textContent="Start Recording";
+    recorder.stop();el("recordBtn").textContent="Start Recording";
    }
   },db.songLimit*1000);
-
  }catch(error){
   el("recordStatus").textContent="Microphone unavailable. Upload audio instead.";
  }
 }
-
 function submitSong(){
+ if(!current||role!=="member")return;
+ if((current.songAttempts||0)>=2){
+  el("songMsg").textContent="You have used both singing submissions.";return;
+ }
  const file=el("songFile").files[0];
- const title=el("songTitle").value.trim()||"Untitled Performance";
-
  if(!file&&!recordBlob){
-  el("songMsg").textContent="Record or choose an audio file first.";
-  return;
+  el("songMsg").textContent="Record or choose an audio file first.";return;
  }
-
  const selected=file||new File([recordBlob],"recording.webm",{type:recordBlob.type});
-
  if(selected.size>2*1024*1024){
-  el("songMsg").textContent="Audio file is too large. Maximum 2 MB.";
-  return;
+  el("songMsg").textContent="Audio file is too large. Maximum 2 MB.";return;
  }
-
  if(!selected.type.startsWith("audio/")){
-  el("songMsg").textContent="Please select an audio file.";
-  return;
+  el("songMsg").textContent="Please select an audio file.";return;
  }
-
- const reader=new FileReader();
-
- reader.onload=function(){
-  db.songs.unshift({
-   memberId:current.id,
-   name:current.name,
-   title,
-   date:new Date().toLocaleString(),
-   data:reader.result,
-   type:selected.type
-  });
-
-  if(!save()){
-   db.songs.shift();
-   return;
-  }
-
-  recordBlob=null;
-  el("songFile").value="";
-  el("songTitle").value="";
-  el("songMsg").textContent="Your singing has been submitted.";
- };
-
- reader.onerror=function(){
-  el("songMsg").textContent="Could not read the audio file.";
- };
-
- reader.readAsDataURL(selected);
+ const title=el("songTitle").value.trim()||"Untitled Performance";
+ const submitButton=el("submitSongBtn");
+ submitButton.disabled=true;
+ requestActivityCode("song",function(){
+  if(!current||role!=="member"){submitButton.disabled=false;return;}
+  const reader=new FileReader();
+  reader.onload=function(){
+   const attempt=(current.songAttempts||0)+1;
+   const song={
+    memberId:current.id,name:current.name,title,attempt,
+    date:new Date().toLocaleString(),data:reader.result,type:selected.type
+   };
+   db.songs.unshift(song);
+   const oldAttempts=current.songAttempts||0;
+   current.songAttempts=attempt;
+   const member=db.members.find(m=>m.id===current.id);
+   if(member)member.songAttempts=attempt;
+   if(!save()){
+    db.songs.shift();
+    current.songAttempts=oldAttempts;
+    if(member)member.songAttempts=oldAttempts;
+    submitButton.disabled=false;
+    return;
+   }
+   recordBlob=null;
+   el("songFile").value="";
+   el("songTitle").value="";
+   el("recordPreview").removeAttribute("src");
+   hide("recordPreview");
+   el("songMsg").textContent="Your singing has been submitted successfully.";
+   submitButton.disabled=false;
+   updateSongStatus();
+  };
+  reader.onerror=function(){
+   el("songMsg").textContent="Could not read the audio file.";
+   submitButton.disabled=false;
+  };
+  reader.readAsDataURL(selected);
+ });
 }
 
 /* ADMIN DASHBOARD */
 function renderAdmin(){
  el("noticeEdit").value=db.notice;
  el("songLimitEdit").value=db.songLimit;
-
- el("adminList").innerHTML=db.admins.map(a=>
-  `<div class="item">${esc(a.name)}</div>`
- ).join("")||"No administrators yet.";
-
- el("adminPrograms").innerHTML=db.programs.map((p,i)=>
-  `<div class="item">${esc(p)}
-  <button class="danger" onclick="removeProgram(${i})">Delete</button>
-  </div>`
- ).join("")||"No programmes yet.";
-
- el("adminQuizResults").innerHTML=db.quizResults.map(r=>
-  `<div class="item">
-   <b>${esc(r.name)}</b>:
-   ${r.correct}/${r.total} (${r.percentage}%)
-   <br>${esc(r.submitted)}
-  </div>`
- ).join("")||"No quiz results yet.";
-
- el("adminSongs").innerHTML=db.songs.map(s=>
-  `<div class="item">
-   <b>${esc(s.name)}</b> — ${esc(s.title)}
-   <div class="small muted">${esc(s.date)}</div>
-   <audio controls src="${s.data}"></audio>
-  </div>`
- ).join("")||"No singing submissions yet.";
-
- el("adminMessages").innerHTML=db.messages.map(m=>
-  `<div class="item">
-   <b>${esc(m.name)}</b> · ${esc(m.date)}
-   <p>${esc(m.text)}</p>
-  </div>`
- ).join("")||"No messages yet.";
-
- el("publishedAdmin").innerHTML=db.published.map(p=>
-  `<div class="item">${esc(p)}</div>`
- ).join("")||"Nothing published yet.";
+ el("quizCodeEdit").value=db.accessCodes.quiz;
+ el("songCodeEdit").value=db.accessCodes.song;
+ el("repeatCodeEdit").value=db.accessCodes.repeat;
+ el("adminList").innerHTML=db.admins.map(a=>`<div class="item">${esc(a.name)}</div>`).join("")||"No administrators yet.";
+ el("adminPrograms").innerHTML=db.programs.map((p,i)=>`<div class="item">${esc(p)}<button class="danger" onclick="removeProgram(${i})">Delete</button></div>`).join("")||"No programmes yet.";
+ el("adminQuizResults").innerHTML=db.quizResults.map(r=>`<div class="item"><b>${esc(r.name)}</b> — Attempt ${r.attempt||1}: ${r.correct}/${r.total} (${r.percentage}%)<br>${esc(r.submitted)}</div>`).join("")||"No quiz results yet.";
+ el("adminSongs").innerHTML=db.songs.map(s=>`<div class="item"><b>${esc(s.name)}</b> — ${esc(s.title)} (Attempt ${s.attempt||1})<div class="small muted">${esc(s.date)}</div><audio controls src="${s.data}"></audio></div>`).join("")||"No singing submissions yet.";
+ el("adminMessages").innerHTML=db.messages.map(m=>`<div class="item"><b>${esc(m.name)}</b> · ${esc(m.date)}<p>${esc(m.text)}</p></div>`).join("")||"No messages yet.";
+ el("publishedAdmin").innerHTML=db.published.map(p=>`<div class="item">${esc(p)}</div>`).join("")||"Nothing published yet.";
 }
-
 function removeProgram(index){
- db.programs.splice(index,1);
- if(!save())return;
- renderAdmin();
+ db.programs.splice(index,1);if(!save())return;renderAdmin();
 }
-
 function exportBackup(){
  const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
- const link=document.createElement("a");
- link.href=URL.createObjectURL(blob);
- link.download="young-amries-backup.json";
- link.click();
+ const link=document.createElement("a");link.href=URL.createObjectURL(blob);
+ link.download="young-amries-backup.json";link.click();
  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 }
 </script>
-
 </body>
 </html>
